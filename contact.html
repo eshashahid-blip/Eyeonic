@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyeonic | Contact Us</title>
+    <link rel="icon" type="png" sizes="48x48" href="Eyeonic.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #6366f1;
+            --dark-900: #0f172a;
+            --dark-800: #1e293b;
+            --dark-700: #334155;
+            --dark-600: #475569;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+            --black: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--gray-100);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 100px;
+        }
+        
+        nav {
+            display: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* User Dropdown */
+        .user-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .user-dropdown-btn:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-700);
+            display: none;
+        }
+        
+        .user-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 8px;
+            z-index: 100;
+            margin-top: 8px;
+        }
+        
+        .user-dropdown:hover .user-dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--gray-200);
+            margin: 8px 0;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.875rem;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--gray-300);
+            background-color: transparent;
+            color: var(--gray-700);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .mobile-menu-content {
+            position: relative;
+            background-color: var(--white);
+            width: 320px;
+            max-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 24px;
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            padding: 8px 0;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .mobile-nav-link:hover, .mobile-nav-link.active {
+            color: var(--primary);
+        }
+        
+        .mobile-auth-section {
+            padding: 24px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 24px;
+        }
+        
+        .mobile-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .mobile-user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .mobile-user-name {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+        
+        .mobile-user-email {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .mobile-auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .page-description {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 64px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+        }
+        
+        .section-description {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            max-width: 32rem;
+            margin: 0 auto 48px;
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: var(--white);
+            padding: 64px 0;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        
+        .about-text {
+            text-align: center;
+        }
+        
+        .about-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+        }
+        
+        .about-description {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            margin-bottom: 24px;
+        }
+        
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 32px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        
+        .feature-icon i {
+            font-size: 1.25rem;
+            color: var(--white);
+        }
+        
+        .feature-content h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        
+        .feature-content p {
+            color: var(--gray-600);
+        }
+        
+        .about-image {
+            display: none;
+            justify-content: center;
+        }
+        
+        .about-img {
+            border-radius: 12px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+            max-width: 100%;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--gray-50);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        
+        .contact-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        
+        .contact-icon i {
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+        
+        .contact-details h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .contact-details p {
+            color: var(--gray-600);
+            margin-bottom: 4px;
+        }
+        
+        .contact-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+        
+        .business-hours {
+            list-style: none;
+        }
+        
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+        
+        .day {
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        
+        .time {
+            color: var(--gray-600);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+        
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            background-color: var(--white);
+            color: var(--gray-800);
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background-color: #d1fae5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        /* Locations Section */
+        .locations-section {
+            background-color: var(--white);
+        }
+        
+        .locations-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .location-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .location-map {
+            height: 200px;
+            background-color: var(--gray-200);
+            position: relative;
+        }
+        
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .location-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .location-map:hover .location-overlay {
+            opacity: 1;
+        }
+        
+        .location-overlay .btn {
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--primary);
+        }
+        
+        .location-overlay .btn:hover {
+            background-color: var(--white);
+        }
+        
+        .location-info {
+            padding: 24px;
+        }
+        
+        .location-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        
+        .location-address {
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+        
+        .location-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .location-detail {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+        
+        .location-detail i {
+            color: var(--primary);
+            width: 16px;
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 0;
+        }
+        
+        .map-container {
+            height: 400px;
+            background-color: var(--gray-200);
+            border-radius: 0;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-600);
+            font-size: 1.125rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gray-900);
+            color: var(--white);
+            padding: 48px 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .footer-brand {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        .footer-text {
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-800);
+            border-radius: 8px;
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--gray-700);
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            margin-bottom: 8px;
+        }
+        
+        .footer-link a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link a:hover {
+            color: var(--white);
+        }
+        
+        .footer-contact {
+            color: var(--gray-300);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+        }
+        
+        .footer-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-contact a:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-divider {
+            border-top: 1px solid var(--gray-800);
+            margin-top: 32px;
+            padding-top: 32px;
+            text-align: center;
+            color: var(--gray-400);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Media Queries */
+        @media (min-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (min-width: 640px) {
+            .about-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .locations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 32px;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .user-name {
+                display: block;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .about-text {
+                text-align: left;
+            }
+            
+            .about-image {
+                display: flex;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+            
+            .about-features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .locations-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="frames.html" class="nav-link">Frames</a>
+                    <a href="lenses.html" class="nav-link">Lenses</a>
+                    <a href="brands.html" class="nav-link">Brands</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="compare.html" class="nav-link">Compare</a>
+                    <a href="contact.html" class="nav-link active">Contact Us</a>
+                </nav>
+
+                <div class="header-actions">
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <!-- This will be populated by JavaScript -->
+                    </div>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuButton">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="backdrop" id="mobileMenuBackdrop"></div>
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                <button class="close-menu-btn" id="closeMobileMenu">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            
+            <nav class="mobile-nav">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="frames.html" class="mobile-nav-link">Frames</a>
+                <a href="lenses.html" class="mobile-nav-link">Lenses</a>
+                <a href="brands.html" class="mobile-nav-link">Brands</a>
+                <a href="compare.html" class="mobile-nav-link">Compare</a>
+                <a href="categories.html" class="mobile-nav-link">Categories</a>
+                <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+            </nav>
+            
+            <!-- Mobile Authentication Section -->
+            <div class="mobile-auth-section" id="mobileAuthSection">
+                <!-- This will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Contact Us</h1>
+            <p class="page-description">We're here to help with all your eyewear needs. Get in touch with our team for expert advice and support.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="about-title">About Eyeonic</h2>
+                    <p class="about-description">
+                        Eyeonic is your trusted partner for premium eyewear solutions. With over 15 years of experience in the optical industry, 
+                        we are committed to providing our customers with the highest quality frames, lenses, and eye care products from world-renowned brands.
+                    </p>
+                    <p class="about-description">
+                        Our mission is to enhance your vision and style through innovative eyewear solutions, personalized service, and expert guidance. 
+                        We believe that everyone deserves to see clearly and look great doing it.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="ri-award-line"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Premium Quality</h4>
+                                <p>Only the finest materials and craftsmanship</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="ri-team-line"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Expert Guidance</h4>
+                                <p>Professional advice from optical specialists</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="ri-customer-service-2-line"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Exceptional Service</h4>
+                                <p>Dedicated support for all your needs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="Eyeonic.png" alt="Eyeonic Store" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations-section">
+        <div class="container">
+            <h2 class="section-title">Our Locations</h2>
+            <p class="section-description">Visit us at any of our convenient locations across Karachi</p>
+            
+            <div class="locations-grid">
+                <!-- Hydari Market Location -->
+                <div class="location-card">
+                    <div class="location-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.756353398175!2d67.01181507534895!3d24.90184297789422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f1e6b3b2b0d%3A0x9a5b3b5b5b5b5b5b!2sHydari%20Market%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1714567890123!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="location-overlay">
+                            <a href="https://maps.google.com/?q=Hydari+Market+Karachi+Eyeonic" target="_blank" class="btn">Open in Google Maps</a>
+                        </div>
+                    </div>
+                    <div class="location-info">
+                        <h3 class="location-name">Hydari Market</h3>
+                        <p class="location-address">Shop #25, Hydari Market, Karachi</p>
+                        <div class="location-details">
+                            <div class="location-detail">
+                                <i class="ri-phone-line"></i>
+                                <span>+92 304-2847550</span>
+                            </div>
+                            <div class="location-detail">
+                                <i class="ri-time-line"></i>
+                                <span>Mon-Sat: 10AM - 9PM</span>
+                            </div>
+                            <div class="location-detail">
+                                <i class="ri-map-pin-line"></i>
+                                <span>Ground Floor, Main Market</span>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com/?q=Hydari+Market+Karachi+Eyeonic" target="_blank" class="btn btn-primary">Get Directions</a>
+                    </div>
+                </div>
+                
+                <!-- Lucky One Mall Location -->
+                <div class="location-card">
+                    <div class="location-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.159310668975!2d67.04986497534867!3d24.888927778409287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e5b3b3b3b3b%3A0x9a5b3b5b5b5b5b5b!2sLucky%20One%20Mall%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1714567890123!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="location-overlay">
+                            <a href="https://maps.google.com/?q=Lucky+One+Mall+Karachi+Eyeonic" target="_blank" class="btn">Open in Google Maps</a>
+                        </div>
+                    </div>
+                    <div class="location-info">
+                        <h3 class="location-name">Lucky One Mall</h3>
+                        <p class="location-address">Shop #F-12, Lucky One Mall, Karachi</p>
+                        <div class="location-details">
+                            <div class="location-detail">
+                                <i class="ri-phone-line"></i>
+                                <span>+92 304-2847551</span>
+                            </div>
+                            <div class="location-detail">
+                                <i class="ri-time-line"></i>
+                                <span>Daily: 11AM - 11PM</span>
+                            </div>
+                            <div class="location-detail">
+                                <i class="ri-map-pin-line"></i>
+                                <span>First Floor, Fashion Avenue</span>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com/?q=Lucky+One+Mall+Karachi+Eyeonic" target="_blank" class="btn btn-primary">Get Directions</a>
+                    </div>
+                </div>
+                
+                <!-- North Walk Location -->
+                <div class="location-card">
+                    <div class="location-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.259310668975!2d67.08986497534867!3d24.858927778409287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e5b3b3b3b3b%3A0x9a5b3b5b5b5b5b5b!2sNorth%20Walk%2C%20Karachi%2C%20Karachi%20City%2C%20Sindh%2C%20Pakistan!5e0!3m2!1sen!2s!4v1714567890123!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="location-overlay">
+                            <a href="https://maps.google.com/?q=North+Walk+Karachi+Eyeonic" target="_blank" class="btn">Open in Google Maps</a>
+                        </div>
+                    </div>
+                    <div class="location-info">
+                        <h3 class="location-name">North Walk</h3>
+                        <p class="location-address">Shop #B-08, North Walk, Karachi</p>
+                        <div class="location-details">
+                            <div class="location-detail">
+                                <i class="ri-phone-line"></i>
+                                <span>+92 304-2847552</span>
+                            </div>
+                            <div class="location-detail">
+                                <i class="ri-time-line"></i>
+                                <span>Daily: 10AM - 10PM</span>
+                            </div>
+                            <div class="location-detail">
+                                <i class="ri-map-pin-line"></i>
+                                <span>Ground Floor, Main Boulevard</span>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com/?q=North+Walk+Karachi+Eyeonic" target="_blank" class="btn btn-primary">Get Directions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-description">Have questions or need assistance? Reach out to us through any of the following methods.</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <!-- Contact Information -->
+                    <div class="contact-card">
+                        <h3 class="contact-title">Contact Information</h3>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="ri-map-pin-line"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Visit Our Store</h4>
+                                <p>123 Vision Street</p>
+                                <p>Downtown District</p>
+                                <p>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="ri-phone-line"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Call Us</h4>
+                                <p>+92 304-2847550</p>
+                                <a href="tel:++923042847550" class="contact-link">Call Now</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="ri-mail-line"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email Us</h4>
+                                <p>info@eyeonic.com</p>
+                                <a href="mailto:info@eyeonic.com" class="contact-link">Send Email</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Business Hours -->
+                    <div class="contact-card">
+                        <h3 class="contact-title">Business Hours</h3>
+                        
+                        <ul class="business-hours">
+                            <li class="hours-item">
+                                <span class="day">Monday - Friday</span>
+                                <span class="time">9:00 AM - 7:00 PM</span>
+                            </li>
+                            <li class="hours-item">
+                                <span class="day">Saturday</span>
+                                <span class="time">10:00 AM - 6:00 PM</span>
+                            </li>
+                            <li class="hours-item">
+                                <span class="day">Sunday</span>
+                                <span class="time">11:00 AM - 5:00 PM</span>
+                            </li>
+                        </ul>
+                        
+                        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--gray-200);">
+                            <p style="color: var(--gray-600); font-size: 0.875rem;">
+                                <strong>Note:</strong> We recommend calling ahead for appointments to ensure prompt service.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3 class="form-title">Contact Us</h3>
+                    
+                    <div class="success-message" id="successMessage">
+                        <i class="ri-checkbox-circle-fill" style="font-size: 1.5rem; margin-bottom: 8px; display: block;"></i>
+                        <p>Thank you for your message! We'll get back to you within 24 hours.</p>
+                    </div>
+                    
+                    <form id="contactForm" action="https://formspree.io/f/xwprbdlp" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" id="firstName" name="firstName" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" id="lastName" name="lastName" class="form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <select id="subject" name="subject" class="form-select" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="product">Product Information</option>
+                                <option value="appointment">Schedule Appointment</option>
+                                <option value="support">Customer Support</option>
+                                <option value="wholesale">Wholesale Inquiry</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" name="message" class="form-textarea" placeholder="Please provide details about your inquiry..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-brand">Eyeonic</h4>
+                    <p class="footer-text">Your trusted partner for premium eyewear solutions. Discover the perfect blend of style, comfort, and clarity.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="social-link" target="_blank" >
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="https://x.com/i/flow/login?lang=en" class="social-link" target="_blank" >
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                        <a href="https://www.instagram.com/accounts/login/?hl=en" class="social-link" target="_blank" >
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="index.html">Home</a></li>
+                        <li class="footer-link"><a href="frames.html">Frames</a></li>
+                        <li class="footer-link"><a href="lenses.html">Lenses</a></li>
+                        <li class="footer-link"><a href="brands.html">Brands</a></li>
+                        <li class="footer-link"><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Customer Service</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="services.html#size-guide">Size Guide</a></li>
+                        <li class="footer-link"><a href="services.html#returns-policy">Returns Policy</a></li>
+                        <li class="footer-link"><a href="services.html#shipping-info">Shipping Info</a></li>
+                        <li class="footer-link"><a href="services.html#faq">FAQ</a></li>
+                        <li class="footer-link"><a href="track-order.html">Track Order</a></li>
+                        <li class="footer-link"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-contact">
+                        <p>Shop # 25,<br>Hydari Market North Nazimabad,<br>Karachi, Pakistan</p>
+                        <p>Phone: +92 304-2847550</p>
+                        <a href="mailto:info@eyeonic.com">info@eyeonic.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider">
+                <p>&copy; 2025 Eyeonic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Functionality
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+        
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        mobileMenuBackdrop.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        // User Authentication State Management
+        function updateUserInterface() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userDropdown = document.getElementById('userDropdown');
+            const mobileAuthSection = document.getElementById('mobileAuthSection');
+            
+            // Desktop dropdown
+            if (currentUser) {
+                // User is logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">${currentUser.firstName}</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="ri-user-line"></i>
+                            <span>My Profile</span>
+                        </a>
+                        <a href="profile.html#orders" class="dropdown-item">
+                            <i class="ri-shopping-bag-line"></i>
+                            <span>My Orders</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="ri-logout-box-r-line"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                `;
+                
+                // Add logout functionality
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">Account</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="login.html" class="dropdown-item">
+                            <i class="ri-login-box-line"></i>
+                            <span>Login</span>
+                        </a>
+                        <a href="signup.html" class="dropdown-item">
+                            <i class="ri-user-add-line"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </div>
+                `;
+            }
+            
+            // Mobile auth section
+            if (currentUser) {
+                // User is logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-user-info">
+                        <div class="mobile-user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <div>
+                            <div class="mobile-user-name">${currentUser.firstName} ${currentUser.lastName}</div>
+                            <div class="mobile-user-email">${currentUser.email}</div>
+                        </div>
+                    </div>
+                    <div class="mobile-auth-buttons">
+                        <a href="profile.html" class="btn btn-outline">My Profile</a>
+                        <a href="orders.html" class="btn btn-outline">My Orders</a>
+                        <button class="btn btn-primary" id="mobileLogoutBtn">Logout</button>
+                    </div>
+                `;
+                
+                // Add logout functionality for mobile
+                document.getElementById('mobileLogoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('currentUser');
+            updateUserInterface();
+            // Close mobile menu if open
+            mobileMenu.classList.remove('open');
+        }
+        
+        // Initialize user interface
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserInterface();
+        });
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(contactForm);
+            
+            // Send form data to Formspree
+            fetch(contactForm.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    // Show success message
+                    successMessage.classList.add('show');
+                    // Hide form
+                    contactForm.style.display = 'none';
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    alert('There was an error submitting your form. Please try again.');
+                }
+            }).catch(error => {
+                alert('There was an error submitting your form. Please try again.');
+            });
+        });
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

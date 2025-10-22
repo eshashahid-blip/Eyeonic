@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyeonic | Checkout</title>
+    <link rel="icon" type="png" sizes="48x48" href="Eyeonic.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #6366f1;
+            --dark-900: #0f172a;
+            --dark-800: #1e293b;
+            --dark-700: #334155;
+            --dark-600: #475569;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+            --black: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--gray-100);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 100px;
+        }
+        
+        nav {
+            display: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .user-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .user-dropdown-btn:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-700);
+            display: none;
+        }
+        
+        .user-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 8px;
+            z-index: 100;
+            margin-top: 8px;
+        }
+        
+        .user-dropdown:hover .user-dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--gray-200);
+            margin: 8px 0;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.875rem;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--gray-300);
+            background-color: transparent;
+            color: var(--gray-700);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .mobile-menu-content {
+            position: relative;
+            background-color: var(--white);
+            width: 320px;
+            max-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 24px;
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            padding: 8px 0;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .mobile-nav-link:hover, .mobile-nav-link.active {
+            color: var(--primary);
+        }
+        
+        .mobile-auth-section {
+            padding: 24px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 24px;
+        }
+        
+        .mobile-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .mobile-user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .mobile-user-name {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+        
+        .mobile-user-email {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .mobile-auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .page-description {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Checkout Section */
+        .checkout-section {
+            padding: 80px 0;
+        }
+        
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+        
+        .checkout-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 48px;
+            position: relative;
+        }
+        
+        .checkout-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--gray-300);
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--white);
+            border: 2px solid var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--gray-500);
+            margin-bottom: 8px;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .step.completed .step-number {
+            background-color: #10b981;
+            border-color: #10b981;
+            color: var(--white);
+        }
+        
+        .step-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-500);
+        }
+        
+        .step.active .step-label {
+            color: var(--primary);
+        }
+        
+        .step.completed .step-label {
+            color: #10b981;
+        }
+        
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+        
+        .checkout-form {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-section {
+            margin-bottom: 32px;
+        }
+        
+        .form-section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-section-title i {
+            color: var(--primary);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            background-color: var(--white);
+            color: var(--gray-800);
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .checkbox {
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--gray-300);
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        .checkbox-label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--gray-400);
+        }
+        
+        .payment-method.selected {
+            border-color: var(--primary);
+            background-color: rgba(59, 130, 246, 0.05);
+        }
+        
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-100);
+            border-radius: 6px;
+        }
+        
+        .payment-icon i {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+        }
+        
+        .payment-details {
+            flex: 1;
+        }
+        
+        .payment-name {
+            font-weight: 500;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .payment-description {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+        
+        .order-summary {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+        
+        .order-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .order-title i {
+            color: var(--primary);
+        }
+        
+        .order-items {
+            margin-bottom: 24px;
+        }
+        
+        .order-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .order-item-details {
+            flex: 1;
+        }
+        
+        .order-item-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .order-item-brand {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .order-item-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .order-totals {
+            border-top: 1px solid var(--gray-200);
+            padding-top: 16px;
+        }
+        
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        
+        .order-label {
+            color: var(--gray-600);
+        }
+        
+        .order-value {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+        
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--gray-200);
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+        
+        .total-label {
+            color: var(--gray-900);
+        }
+        
+        .total-value {
+            color: var(--primary);
+        }
+        
+        .checkout-btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+            width: 100%;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gray-300);
+        }
+        
+        .secure-checkout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+        
+        .secure-checkout i {
+            color: #10b981;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gray-900);
+            color: var(--white);
+            padding: 48px 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .footer-brand {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        .footer-text {
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-800);
+            border-radius: 8px;
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--gray-700);
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            margin-bottom: 8px;
+        }
+        
+        .footer-link a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link a:hover {
+            color: var(--white);
+        }
+        
+        .footer-contact {
+            color: var(--gray-300);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+        }
+        
+        .footer-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-contact a:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-divider {
+            border-top: 1px solid var(--gray-800);
+            margin-top: 32px;
+            padding-top: 32px;
+            text-align: center;
+            color: var(--gray-400);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Media Queries */
+        @media (min-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 32px;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .user-name {
+                display: block;
+            }
+            
+            .checkout-content {
+                grid-template-columns: 2fr 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="frames.html" class="nav-link">Frames</a>
+                    <a href="lenses.html" class="nav-link">Lenses</a>
+                    <a href="brands.html" class="nav-link">Brands</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="compare.html" class="nav-link">Compare</a>
+                    <a href="contact.html" class="nav-link">Contact Us</a>
+                </nav>
+
+                <div class="header-actions">
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <!-- This will be populated by JavaScript -->
+                    </div>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuButton">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="backdrop" id="mobileMenuBackdrop"></div>
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                <button class="close-menu-btn" id="closeMobileMenu">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            
+            <nav class="mobile-nav">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="frames.html" class="mobile-nav-link">Frames</a>
+                <a href="lenses.html" class="mobile-nav-link">Lenses</a>
+                <a href="brands.html" class="mobile-nav-link">Brands</a>
+                <a href="compare.html" class="mobile-nav-link">Compare</a>
+                <a href="categories.html" class="mobile-nav-link">Categories</a>
+                <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+            </nav>
+            
+            <!-- Mobile Authentication Section -->
+            <div class="mobile-auth-section" id="mobileAuthSection">
+                <!-- This will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Checkout</h1>
+            <p class="page-description">Complete your purchase with secure payment and fast delivery</p>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section">
+        <div class="container">
+            <div class="checkout-container">
+                <div class="checkout-steps">
+                    <div class="step completed">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Cart</div>
+                    </div>
+                    <div class="step active">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Information</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Payment</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+                
+                <div class="checkout-content">
+                    <div class="checkout-form">
+                        <form id="checkoutForm">
+                            <!-- Shipping Information -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">
+                                    <i class="ri-truck-line"></i>
+                                    Shipping Information
+                                </h3>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName" class="form-label">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" class="form-input" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="lastName" class="form-label">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" class="form-input" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" id="email" name="email" class="form-input" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" class="form-input" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="address" class="form-label">Street Address</label>
+                                    <input type="text" id="address" name="address" class="form-input" required>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="country" class="form-label">Country</label>
+                                        <select id="country" name="country" class="form-select" required>
+                                            <option value="">Select Country</option>
+                                            <option value="US">United States</option>
+                                            <option value="UK">United Kingdom</option>
+                                            <option value="CA">Canada</option>
+                                            <option value="NZ">New Zealand</option>
+                                            <option value="AUS">Australia</option>
+                                            <option value="DE">Germany</option>
+                                            <option value="FR">France</option>
+                                            <option value="IT">Italy</option>
+                                            <option value="ES">Spain</option>
+                                            <option value="RU">Russia</option>
+                                            <option value="CN">China</option>
+                                            <option value="SA">Saudi Arabia</option>
+                                            <option value="BD">Bangladesh</option>
+                                            <option value="LK">Sri Lanka</option>
+                                            <option value="NP">Nepal</option>
+                                            <option value="IR">Iran</option>
+                                            <option value="IQ">Iraq</option>
+                                            <option value="PK">Pakistan</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="state" class="form-label">State/Province</label>
+                                        <select id="state" name="state" class="form-select" required>
+                                            <option value="">Select State/Province</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="city" class="form-label">City</label>
+                                        <select id="city" name="city" class="form-select" required>
+                                            <option value="">Select City</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="zipCode" class="form-label">ZIP/Postal Code</label>
+                                        <input type="text" id="zipCode" name="zipCode" class="form-input" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="saveAddress" class="checkbox">
+                                    <label for="saveAddress" class="checkbox-label">Save this address for future orders</label>
+                                </div>
+                            </div>
+                            
+                            <!-- Shipping Method -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">
+                                    <i class="ri-ship-line"></i>
+                                    Shipping Method
+                                </h3>
+                                
+                                <div class="payment-methods">
+                                    <div class="payment-method selected" data-method="standard">
+                                        <div class="payment-icon">
+                                            <i class="ri-truck-line"></i>
+                                        </div>
+                                        <div class="payment-details">
+                                            <div class="payment-name">Standard Shipping</div>
+                                            <div class="payment-description">5-7 business days - $30.99</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="payment-method" data-method="express">
+                                        <div class="payment-icon">
+                                            <i class="ri-flight-takeoff-line"></i>
+                                        </div>
+                                        <div class="payment-details">
+                                            <div class="payment-name">Express Shipping</div>
+                                            <div class="payment-description">2-3 business days - $40.99</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="payment-method" data-method="overnight">
+                                        <div class="payment-icon">
+                                            <i class="ri-rocket-line"></i>
+                                        </div>
+                                        <div class="payment-details">
+                                            <div class="payment-name">Overnight Shipping</div>
+                                            <div class="payment-description">Next business day - $50.99</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Information -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">
+                                    <i class="ri-bank-card-line"></i>
+                                    Payment Information
+                                </h3>
+                                
+                                <div class="form-group">
+                                    <label for="cardNumber" class="form-label">Card Number</label>
+                                    <input type="text" id="cardNumber" name="cardNumber" class="form-input" placeholder="1234 5678 9012 3456" required>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiryDate" class="form-label">Expiry Date</label>
+                                        <input type="text" id="expiryDate" name="expiryDate" class="form-input" placeholder="MM/YY" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="cvv" class="form-label">CVV</label>
+                                        <input type="text" id="cvv" name="cvv" class="form-input" placeholder="123" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="cardName" class="form-label">Name on Card</label>
+                                    <input type="text" id="cardName" name="cardName" class="form-input" required>
+                                </div>
+                                
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="saveCard" class="checkbox">
+                                    <label for="saveCard" class="checkbox-label">Save this card for future purchases</label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="checkout-btn btn-primary">Complete Order</button>
+                            
+                            <div class="secure-checkout">
+                                <i class="ri-shield-check-line"></i>
+                                <span>Your payment information is secure and encrypted</span>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h3 class="order-title">
+                            <i class="ri-shopping-bag-line"></i>
+                            Order Summary
+                        </h3>
+                        
+                        <div class="order-items" id="orderItems">
+                            <!-- Order items will be dynamically added here -->
+                        </div>
+                        
+                        <div class="order-totals">
+                            <div class="order-row">
+                                <span class="order-label">Subtotal</span>
+                                <span class="order-value" id="subtotal">$0.00</span>
+                            </div>
+                            
+                            <div class="order-row">
+                                <span class="order-label">Shipping</span>
+                                <span class="order-value" id="shipping">$0.00</span>
+                            </div>
+                            
+                            <div class="order-row">
+                                <span class="order-label">Tax</span>
+                                <span class="order-value" id="tax">$0.00</span>
+                            </div>
+                            
+                            <div class="order-total">
+                                <span class="total-label">Total</span>
+                                <span class="total-value" id="total">$0.00</span>
+                            </div>
+                        </div>
+                        
+                        <a href="index.html" class="checkout-btn btn-secondary" style="margin-top: 24px; display: block; text-decoration: none;">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-brand">Eyeonic</h4>
+                    <p class="footer-text">Your trusted partner for premium eyewear solutions. Discover the perfect blend of style, comfort, and clarity.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="social-link" target="_blank" >
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="https://x.com/i/flow/login?lang=en" class="social-link" target="_blank" >
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                        <a href="https://www.instagram.com/accounts/login/?hl=en" class="social-link" target="_blank" >
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="index.html">Home</a></li>
+                        <li class="footer-link"><a href="frames.html">Frames</a></li>
+                        <li class="footer-link"><a href="lenses.html">Lenses</a></li>
+                        <li class="footer-link"><a href="brands.html">Brands</a></li>
+                        <li class="footer-link"><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Customer Service</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="services.html#size-guide">Size Guide</a></li>
+                        <li class="footer-link"><a href="services.html#returns-policy">Returns Policy</a></li>
+                        <li class="footer-link"><a href="services.html#shipping-info">Shipping Info</a></li>
+                        <li class="footer-link"><a href="services.html#faq">FAQ</a></li>
+                        <li class="footer-link"><a href="track-order.html">Track Order</a></li>
+                        <li class="footer-link"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-contact">
+                        <p>Shop # 25,<br>Hydari Market North Nazimabad,<br>Karachi, Pakistan</p>
+                        <p>Phone: +92 304-2847550</p>
+                        <a href="mailto:info@eyeonic.com">info@eyeonic.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider">
+                <p>&copy; 2025 Eyeonic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <script>
+        // Country, State, and City Data
+        const locationData = {
+            US: {
+                states: {
+                    "California": ["Los Angeles", "San Francisco", "San Diego", "San Jose", "Fresno"],
+                    "Texas": ["Houston", "San Antonio", "Dallas", "Austin", "Fort Worth"],
+                    "Florida": ["Miami", "Orlando", "Tampa", "Jacksonville", "Fort Lauderdale"],
+                    "New York": ["New York City", "Buffalo", "Rochester", "Yonkers", "Syracuse"],
+                    "Illinois": ["Chicago", "Aurora", "Naperville", "Joliet", "Rockford"]
+                }
+            },
+            PK: {
+                states: {
+                    "Punjab": ["Lahore", "Faisalabad", "Rawalpindi", "Multan", "Gujranwala"],
+                    "Sindh": ["Karachi", "Hyderabad", "Sukkur", "Larkana", "Nawabshah"],
+                    "Khyber Pakhtunkhwa": ["Peshawar", "Abbottabad", "Mardan", "Swat", "Nowshera"],
+                    "Balochistan": ["Quetta", "Gwadar", "Turbat", "Khuzdar", "Chaman"],
+                    "Gilgit-Baltistan": ["Gilgit", "Skardu", "Hunza", "Nagar", "Shigar"]
+                }
+            },
+            UK: {
+                states: {
+                    "England": ["London", "Manchester", "Birmingham", "Liverpool", "Leeds"],
+                    "Scotland": ["Glasgow", "Edinburgh", "Aberdeen", "Dundee", "Inverness"],
+                    "Wales": ["Cardiff", "Swansea", "Newport", "Bangor", "St Asaph"],
+                    "Northern Ireland": ["Belfast", "Derry", "Lisburn", "Newry", "Bangor"]
+                }
+            },
+            CA: {
+                states: {
+                    "Ontario": ["Toronto", "Ottawa", "Mississauga", "Brampton", "Hamilton"],
+                    "Quebec": ["Montreal", "Quebec City", "Laval", "Gatineau", "Longueuil"],
+                    "British Columbia": ["Vancouver", "Surrey", "Burnaby", "Richmond", "Abbotsford"],
+                    "Alberta": ["Calgary", "Edmonton", "Red Deer", "Lethbridge", "St. Albert"]
+                }
+            },
+            AUS: {
+                states: {
+                    "New South Wales": ["Sydney", "Newcastle", "Wollongong", "Maitland", "Coffs Harbour"],
+                    "Victoria": ["Melbourne", "Geelong", "Ballarat", "Bendigo", "Mildura"],
+                    "Queensland": ["Brisbane", "Gold Coast", "Sunshine Coast", "Townsville", "Cairns"],
+                    "Western Australia": ["Perth", "Mandurah", "Bunbury", "Geraldton", "Albany"]
+                }
+            },
+            DE: {
+                states: {
+                    "Bavaria": ["Munich", "Nuremberg", "Augsburg", "Regensburg", "Ingolstadt"],
+                    "Berlin": ["Berlin"],
+                    "Hamburg": ["Hamburg"],
+                    "North Rhine-Westphalia": ["Cologne", "Düsseldorf", "Dortmund", "Essen", "Duisburg"]
+                }
+            },
+            FR: {
+                states: {
+                    "Île-de-France": ["Paris", "Versailles", "Boulogne-Billancourt", "Saint-Denis", "Argenteuil"],
+                    "Provence-Alpes-Côte d'Azur": ["Marseille", "Nice", "Toulon", "Aix-en-Provence", "Avignon"],
+                    "Auvergne-Rhône-Alpes": ["Lyon", "Grenoble", "Saint-Étienne", "Villeurbanne", "Clermont-Ferrand"],
+                    "Occitanie": ["Toulouse", "Montpellier", "Nîmes", "Perpignan", "Béziers"]
+                }
+            },
+            IT: {
+                states: {
+                    "Lazio": ["Rome", "Latina", "Frosinone", "Viterbo", "Rieti"],
+                    "Lombardy": ["Milan", "Brescia", "Monza", "Bergamo", "Como"],
+                    "Campania": ["Naples", "Salerno", "Caserta", "Torre Annunziata", "Pozzuoli"],
+                    "Sicily": ["Palermo", "Catania", "Messina", "Syracuse", "Trapani"]
+                }
+            },
+            ES: {
+                states: {
+                    "Madrid": ["Madrid", "Alcalá de Henares", "Getafe", "Leganés", "Alcorcón"],
+                    "Catalonia": ["Barcelona", "L'Hospitalet de Llobregat", "Badalona", "Sabadell", "Terrassa"],
+                    "Andalusia": ["Seville", "Malaga", "Cordoba", "Granada", "Jerez de la Frontera"],
+                    "Valencian Community": ["Valencia", "Alicante", "Elche", "Castellón de la Plana", "Torrevieja"]
+                }
+            },
+            RU: {
+                states: {
+                    "Moscow Oblast": ["Moscow", "Khimki", "Balashikha", "Mytishchi", "Korolyov"],
+                    "Saint Petersburg": ["Saint Petersburg"],
+                    "Krasnodar Krai": ["Krasnodar", "Sochi", "Novorossiysk", "Armavir", "Yeysk"],
+                    "Sverdlovsk Oblast": ["Yekaterinburg", "Nizhny Tagil", "Kamensk-Uralsky", "Pervouralsk", "Serov"]
+                }
+            },
+            CN: {
+                states: {
+                    "Beijing": ["Beijing"],
+                    "Shanghai": ["Shanghai"],
+                    "Guangdong": ["Guangzhou", "Shenzhen", "Dongguan", "Foshan", "Zhongshan"],
+                    "Jiangsu": ["Nanjing", "Suzhou", "Wuxi", "Changzhou", "Xuzhou"]
+                }
+            },
+            SA: {
+                states: {
+                    "Riyadh Province": ["Riyadh", "Diriyah", "Al Kharj", "Al Majma'ah", "Thadiq"],
+                    "Mecca Province": ["Mecca", "Jeddah", "Ta'if", "Al Bahah", "Al Qunfudhah"],
+                    "Eastern Province": ["Dammam", "Al Khobar", "Dhahran", "Jubail", "Hafar Al-Batin"],
+                    "Medina Province": ["Medina", "Yanbu", "AlUla", "Badr", "Khaybar"]
+                }
+            },
+            BD: {
+                states: {
+                    "Dhaka Division": ["Dhaka", "Narayanganj", "Gazipur", "Tangail", "Narsingdi"],
+                    "Chittagong Division": ["Chittagong", "Comilla", "Cox's Bazar", "Feni", "Brahmanbaria"],
+                    "Rajshahi Division": ["Rajshahi", "Bogra", "Pabna", "Sirajganj", "Natore"],
+                    "Khulna Division": ["Khulna", "Jessore", "Satkhira", "Bagerhat", "Kushtia"]
+                }
+            },
+            LK: {
+                states: {
+                    "Western Province": ["Colombo", "Gampaha", "Kalutara"],
+                    "Central Province": ["Kandy", "Matale", "Nuwara Eliya"],
+                    "Southern Province": ["Galle", "Matara", "Hambantota"],
+                    "Northern Province": ["Jaffna", "Vavuniya", "Mannar"]
+                }
+            },
+            NP: {
+                states: {
+                    "Bagmati Province": ["Kathmandu", "Lalitpur", "Bhaktapur", "Dhulikhel", "Banepa"],
+                    "Gandaki Province": ["Pokhara", "Gorkha", "Lekhnath", "Bharatpur", "Syangja"],
+                    "Province No. 1": ["Biratnagar", "Dharan", "Itahari", "Bhadrapur", "Damak"],
+                    "Lumbini Province": ["Butwal", "Nepalgunj", "Tansen", "Gulariya", "Kapilvastu"]
+                }
+            },
+            IR: {
+                states: {
+                    "Tehran Province": ["Tehran", "Karaj", "Eslamshahr", "Shahriar", "Varamin"],
+                    "Isfahan Province": ["Isfahan", "Kashan", "Shahin Shahr", "Najafabad", "Khomeyni Shahr"],
+                    "Fars Province": ["Shiraz", "Marvdasht", "Jahrom", "Kazerun", "Fasa"],
+                    "Khuzestan Province": ["Ahvaz", "Abadan", "Khorramshahr", "Dezful", "Masjed Soleyman"]
+                }
+            },
+            IQ: {
+                states: {
+                    "Baghdad Governorate": ["Baghdad"],
+                    "Basra Governorate": ["Basra", "Az Zubayr", "Al-Qurnah", "Abu Al-Khaseeb"],
+                    "Nineveh Governorate": ["Mosul", "Sinjar", "Tal Afar", "Al-Hamdaniya"],
+                    "Erbil Governorate": ["Erbil", "Koysanjaq", "Shaqlawa", "Soran"]
+                }
+            },
+            NZ: {
+                states: {
+                    "Auckland Region": ["Auckland", "Manukau", "North Shore", "Waitakere"],
+                    "Wellington Region": ["Wellington", "Lower Hutt", "Upper Hutt", "Porirua"],
+                    "Canterbury Region": ["Christchurch", "Timaru", "Ashburton", "Rangiora"],
+                    "Otago Region": ["Dunedin", "Queenstown", "Oamaru", "Wanaka"]
+                }
+            }
+        };
+
+        // Mobile Menu Functionality
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+        
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        mobileMenuBackdrop.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        // User Authentication State Management
+        function updateUserInterface() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userDropdown = document.getElementById('userDropdown');
+            const mobileAuthSection = document.getElementById('mobileAuthSection');
+            
+            // Desktop dropdown
+            if (currentUser) {
+                // User is logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">${currentUser.firstName}</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="ri-user-line"></i>
+                            <span>My Profile</span>
+                        </a>
+                        <a href="profile.html#orders" class="dropdown-item">
+                            <i class="ri-shopping-bag-line"></i>
+                            <span>My Orders</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="ri-logout-box-r-line"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                `;
+                
+                // Add logout functionality
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">Account</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="login.html" class="dropdown-item">
+                            <i class="ri-login-box-line"></i>
+                            <span>Login</span>
+                        </a>
+                        <a href="signup.html" class="dropdown-item">
+                            <i class="ri-user-add-line"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </div>
+                `;
+            }
+            
+            // Mobile auth section
+            if (currentUser) {
+                // User is logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-user-info">
+                        <div class="mobile-user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <div>
+                            <div class="mobile-user-name">${currentUser.firstName} ${currentUser.lastName}</div>
+                            <div class="mobile-user-email">${currentUser.email}</div>
+                        </div>
+                    </div>
+                    <div class="mobile-auth-buttons">
+                        <a href="profile.html" class="btn btn-outline">My Profile</a>
+                        <a href="orders.html" class="btn btn-outline">My Orders</a>
+                        <button class="btn btn-primary" id="mobileLogoutBtn">Logout</button>
+                    </div>
+                `;
+                
+                // Add logout functionality for mobile
+                document.getElementById('mobileLogoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('currentUser');
+            updateUserInterface();
+            // Close mobile menu if open
+            mobileMenu.classList.remove('open');
+        }
+        
+        // Initialize user interface
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserInterface();
+            
+            // Check if user is logged in
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                // Store the intended destination
+                localStorage.setItem('redirectAfterLogin', 'checkout.html');
+                // Redirect to login
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Pre-fill user information
+            document.getElementById('firstName').value = currentUser.firstName || '';
+            document.getElementById('lastName').value = currentUser.lastName || '';
+            document.getElementById('email').value = currentUser.email || '';
+            
+            // Load cart and update order summary
+            updateOrderSummary();
+            
+            // Initialize location dropdowns
+            initializeLocationDropdowns();
+        });
+        
+        // Initialize location dropdowns
+        function initializeLocationDropdowns() {
+            const countrySelect = document.getElementById('country');
+            const stateSelect = document.getElementById('state');
+            const citySelect = document.getElementById('city');
+            
+            // Country change event
+            countrySelect.addEventListener('change', function() {
+                const selectedCountry = this.value;
+                
+                // Clear state and city dropdowns
+                stateSelect.innerHTML = '<option value="">Select State/Province</option>';
+                citySelect.innerHTML = '<option value="">Select City</option>';
+                
+                // Populate states if country exists in our data
+                if (locationData[selectedCountry]) {
+                    const states = Object.keys(locationData[selectedCountry].states);
+                    states.forEach(state => {
+                        const option = document.createElement('option');
+                        option.value = state;
+                        option.textContent = state;
+                        stateSelect.appendChild(option);
+                    });
+                }
+            });
+            
+            // State change event
+            stateSelect.addEventListener('change', function() {
+                const selectedCountry = countrySelect.value;
+                const selectedState = this.value;
+                
+                // Clear city dropdown
+                citySelect.innerHTML = '<option value="">Select City</option>';
+                
+                // Populate cities if state exists in our data
+                if (locationData[selectedCountry] && locationData[selectedCountry].states[selectedState]) {
+                    const cities = locationData[selectedCountry].states[selectedState];
+                    cities.forEach(city => {
+                        const option = document.createElement('option');
+                        option.value = city;
+                        option.textContent = city;
+                        citySelect.appendChild(option);
+                    });
+                }
+            });
+        }
+        
+        // Shipping method selection
+        const paymentMethods = document.querySelectorAll('.payment-method');
+        let selectedShippingMethod = 'standard';
+        let shippingCost = 30.99;
+        
+        paymentMethods.forEach(method => {
+            method.addEventListener('click', () => {
+                // Remove selected class from all methods
+                paymentMethods.forEach(m => m.classList.remove('selected'));
+                
+                // Add selected class to clicked method
+                method.classList.add('selected');
+                
+                // Update selected shipping method and cost
+                selectedShippingMethod = method.dataset.method;
+                
+                switch(selectedShippingMethod) {
+                    case 'standard':
+                        shippingCost = 30.99;
+                        break;
+                    case 'express':
+                        shippingCost = 40.99;
+                        break;
+                    case 'overnight':
+                        shippingCost = 50.99;
+                        break;
+                }
+                
+                // Update order summary
+                updateOrderSummary();
+            });
+        });
+        
+        // Update order summary
+        function updateOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const orderItems = document.getElementById('orderItems');
+            const subtotalElement = document.getElementById('subtotal');
+            const shippingElement = document.getElementById('shipping');
+            const taxElement = document.getElementById('tax');
+            const totalElement = document.getElementById('total');
+            
+            // Clear existing items
+            orderItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                orderItems.innerHTML = '<p>Your cart is empty</p>';
+                subtotalElement.textContent = '$0.00';
+                shippingElement.textContent = '$0.00';
+                taxElement.textContent = '$0.00';
+                totalElement.textContent = '$0.00';
+                return;
+            }
+            
+            // Calculate totals
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                orderItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="order-item-image">
+                    <div class="order-item-details">
+                        <h4 class="order-item-title">${item.name}</h4>
+                        <p class="order-item-brand">${item.brand}</p>
+                        <p class="order-item-price">$${item.price.toFixed(2)} × ${item.quantity}</p>
+                    </div>
+                `;
+                orderItems.appendChild(orderItem);
+            });
+            
+            const tax = subtotal * 0.08; // 8% tax
+            const total = subtotal + shippingCost + tax;
+            
+            // Update totals
+            subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            shippingElement.textContent = `$${shippingCost.toFixed(2)}`;
+            taxElement.textContent = `$${tax.toFixed(2)}`;
+            totalElement.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Checkout form submission
+        const checkoutForm = document.getElementById('checkoutForm');
+        
+        checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add items to your cart before checking out.');
+                return;
+            }
+            
+            // Calculate order total
+            let subtotal = 0;
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+            });
+            
+            const tax = subtotal * 0.08;
+            const total = subtotal + shippingCost + tax;
+            
+            // Create order object
+            const order = {
+                id: Date.now().toString(),
+                userId: currentUser.id,
+                userEmail: currentUser.email,
+                userName: `${currentUser.firstName} ${currentUser.lastName}`,
+                items: [...cart],
+                shippingInfo: {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    state: document.getElementById('state').value,
+                    zipCode: document.getElementById('zipCode').value,
+                    country: document.getElementById('country').value
+                },
+                shippingMethod: selectedShippingMethod,
+                shippingCost: shippingCost,
+                subtotal: subtotal,
+                tax: tax,
+                total: total,
+                status: 'pending',
+                orderDate: new Date().toISOString()
+            };
+            
+            // Save order to localStorage
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Clear cart
+            localStorage.removeItem('cart');
+            
+            // Redirect to confirmation page
+            window.location.href = 'order-confirmation.html?id=' + order.id;
+        });
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

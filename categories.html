@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyeonic | Categories</title>
+    <link rel="icon" type="png" sizes="48x48" href="Eyeonic.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #6366f1;
+            --dark-900: #0f172a;
+            --dark-800: #1e293b;
+            --dark-700: #334155;
+            --dark-600: #475569;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+            --black: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--gray-100);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 100px;
+        }
+        
+        nav {
+            display: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        /* User Dropdown */
+        .user-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .user-dropdown-btn:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-700);
+            display: none;
+        }
+        
+        .user-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 8px;
+            z-index: 100;
+            margin-top: 8px;
+        }
+        
+        .user-dropdown:hover .user-dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--gray-200);
+            margin: 8px 0;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.875rem;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--gray-300);
+            background-color: transparent;
+            color: var(--gray-700);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .mobile-menu-content {
+            position: relative;
+            background-color: var(--white);
+            width: 320px;
+            max-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 24px;
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            padding: 8px 0;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .mobile-nav-link:hover, .mobile-nav-link.active {
+            color: var(--primary);
+        }
+        
+        .mobile-auth-section {
+            padding: 24px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 24px;
+        }
+        
+        .mobile-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .mobile-user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .mobile-user-name {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+        
+        .mobile-user-email {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .mobile-auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .page-description {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 64px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+        }
+        
+        .section-description {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            max-width: 32rem;
+            margin: 0 auto 48px;
+        }
+        
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .category-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+            color: inherit;
+        }
+        
+        .category-image {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+        
+        .category-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .category-card:hover .category-img {
+            transform: scale(1.05);
+        }
+        
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+        }
+        
+        .category-content {
+            color: white;
+        }
+        
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .category-description {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+        
+        .category-stats {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.875rem;
+        }
+        
+        .category-products {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        /* Quick Links */
+        .quick-links {
+            background-color: var(--gray-50);
+            padding: 64px 0;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        
+        .link-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            color: inherit;
+        }
+        
+        .link-icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+        }
+        
+        .link-icon i {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        
+        .link-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        
+        .link-description {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gray-900);
+            color: var(--white);
+            padding: 48px 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .footer-brand {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        .footer-text {
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-800);
+            border-radius: 8px;
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--gray-700);
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            margin-bottom: 8px;
+        }
+        
+        .footer-link a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link a:hover {
+            color: var(--white);
+        }
+        
+        .footer-contact {
+            color: var(--gray-300);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+        }
+        
+        .footer-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-contact a:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-divider {
+            border-top: 1px solid var(--gray-800);
+            margin-top: 32px;
+            padding-top: 32px;
+            text-align: center;
+            color: var(--gray-400);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Media Queries */
+        @media (min-width: 480px) {
+            .links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 640px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 32px;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .user-name {
+                display: block;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .links-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="frames.html" class="nav-link">Frames</a>
+                    <a href="lenses.html" class="nav-link">Lenses</a>
+                    <a href="brands.html" class="nav-link">Brands</a>
+                    <a href="categories.html" class="nav-link active">Categories</a>
+                    <a href="compare.html" class="nav-link">Compare</a>
+                    <a href="contact.html" class="nav-link">Contact Us</a>
+                </nav>
+
+                <div class="header-actions">
+                    
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <!-- This will be populated by JavaScript -->
+                    </div>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuButton">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>        
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="backdrop" id="mobileMenuBackdrop"></div>
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                <button class="close-menu-btn" id="closeMobileMenu">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            
+            <nav class="mobile-nav">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="frames.html" class="mobile-nav-link">Frames</a>
+                <a href="lenses.html" class="mobile-nav-link">Lenses</a>
+                <a href="brands.html" class="mobile-nav-link">Brands</a>
+                <a href="compare.html" class="mobile-nav-link">Compare</a>
+                <a href="categories.html" class="mobile-nav-link">Categories</a>
+                <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+            </nav>
+            
+            <!-- Mobile Authentication Section -->
+            <div class="mobile-auth-section" id="mobileAuthSection">
+                <!-- This will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Browse by Category</h1>
+            <p class="page-description">Find the perfect eyewear for your needs with our comprehensive category selection</p>
+        </div>
+    </section>
+
+    <!-- Categories Grid -->
+    <section>
+        <div class="container">
+            <h3 class="section-title">Eyewear Categories</h3>
+            <p class="section-description">Explore our wide range of eyewear categories designed for every lifestyle and vision need</p>
+            
+            <div class="categories-grid">
+                <!-- Category 1 -->
+                <a href="frames.html" class="category-card">
+                    <div class="category-image">
+                        <img src="https://img.freepik.com/premium-photo/classic-black-glasses-dark-gray-background-flat-lay_94064-9178.jpg" alt="Prescription Glasses" class="category-img">
+                        <div class="category-overlay">
+                            <div class="category-content">
+                                <h3 class="category-title">Prescription Glasses</h3>
+                                <p class="category-description">Stylish frames for your prescription lenses</p>
+                                <div class="category-stats">
+                                    <div class="category-products">
+                                        <i class="ri-eye-line"></i>
+                                        <span>140+ Products</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Category 2 -->
+                <a href="frames.html#sunglasses" class="category-card">
+                    <div class="category-image">
+                        <img src="https://img.freepik.com/premium-photo/black-old-fashion-sunglasses-black-background-low-key_184700-3303.jpg" alt="Sunglasses" class="category-img">
+                        <div class="category-overlay">
+                            <div class="category-content">
+                                <h3 class="category-title">Sunglasses</h3>
+                                <p class="category-description">Premium sunglasses with UV protection</p>
+                                <div class="category-stats">
+                                    <div class="category-products">
+                                        <i class="ri-sun-line"></i>
+                                        <span>180+ Products</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Category 3 -->
+                <a href="lenses.html" class="category-card">
+                    <div class="category-image">
+                        <img src="https://img.freepik.com/premium-photo/green-contact-lenses-black-background_392895-312219.jpg" alt="Contact Lenses" class="category-img">
+                        <div class="category-overlay">
+                            <div class="category-content">
+                                <h3 class="category-title">Contact Lenses</h3>
+                                <p class="category-description">Daily, weekly, and monthly lenses</p>
+                                <div class="category-stats">
+                                    <div class="category-products">
+                                        <i class="ri-contacts-line"></i>
+                                        <span>120+ Products</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Category 4 -->
+                <a href="frames.html" class="category-card">
+                    <div class="category-image">
+                        <img src="https://res.ygstatic.com/lifestyle/e13301/1.1800.1725331056-cbc.jpg" alt="Reading Glasses" class="category-img">
+                        <div class="category-overlay">
+                            <div class="category-content">
+                                <h3 class="category-title">Reading Glasses</h3>
+                                <p class="category-description">Comfortable glasses for reading</p>
+                                <div class="category-stats">
+                                    <div class="category-products">
+                                        <i class="ri-book-line"></i>
+                                        <span>75+ Products</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <h3 class="section-title">Quick Access</h3>
+            <p class="section-description">Find what you need quickly with our helpful category guides</p>
+            
+            <div class="links-grid">
+                <a href="services.html#size-guide" class="link-card">
+                    <div class="link-icon">
+                        <i class="ri-glasses-line"></i>
+                    </div>
+                    <h4 class="link-title">Frame Guide</h4>
+                    <p class="link-description">Find the perfect frame shape for your face</p>
+                </a>
+                
+                <a href="services.html#size-guide" class="link-card">
+                    <div class="link-icon">
+                        <i class="ri-eye-line"></i>
+                    </div>
+                    <h4 class="link-title">Lens Guide</h4>
+                    <p class="link-description">Choose the right lenses for your needs</p>
+                </a>
+                
+                <a href="compare.html" class="link-card">
+                    <div class="link-icon">
+                        <i class="ri-scales-3-line"></i>
+                    </div>
+                    <h4 class="link-title">Compare Products</h4>
+                    <p class="link-description">Side-by-side comparison of eyewear</p>
+                </a>
+                
+                <a href="contact.html" class="link-card">
+                    <div class="link-icon">
+                        <i class="ri-customer-service-2-line"></i>
+                    </div>
+                    <h4 class="link-title">Expert Advice</h4>
+                    <p class="link-description">Get personalized recommendations</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-brand">Eyeonic</h4>
+                    <p class="footer-text">Your trusted partner for premium eyewear solutions. Discover the perfect blend of style, comfort, and clarity.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="social-link" target="_blank" >
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="https://x.com/i/flow/login?lang=en" class="social-link" target="_blank" >
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                        <a href="https://www.instagram.com/accounts/login/?hl=en" class="social-link" target="_blank" >
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="index.html">Home</a></li>
+                        <li class="footer-link"><a href="frames.html">Frames</a></li>
+                        <li class="footer-link"><a href="lenses.html">Lenses</a></li>
+                        <li class="footer-link"><a href="brands.html">Brands</a></li>
+                        <li class="footer-link"><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Customer Service</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="services.html#size-guide">Size Guide</a></li>
+                        <li class="footer-link"><a href="services.html#returns-policy">Returns Policy</a></li>
+                        <li class="footer-link"><a href="services.html#shipping-info">Shipping Info</a></li>
+                        <li class="footer-link"><a href="services.html#faq">FAQ</a></li>
+                        <li class="footer-link"><a href="track-order.html">Track Order</a></li>
+                        <li class="footer-link"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-contact">
+                        <p>Shop # 25,<br>Hydari Market North Nazimabad,<br>Karachi, Pakistan</p>
+                        <p>Phone: +92 304-2847550</p>
+                        <a href="mailto:info@eyeonic.com">info@eyeonic.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider">
+                <p>&copy; 2025 Eyeonic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Functionality
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+        
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        mobileMenuBackdrop.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        // User Authentication State Management
+        function updateUserInterface() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userDropdown = document.getElementById('userDropdown');
+            const mobileAuthSection = document.getElementById('mobileAuthSection');
+            
+            // Desktop dropdown
+            if (currentUser) {
+                // User is logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">${currentUser.firstName}</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="ri-user-line"></i>
+                            <span>My Profile</span>
+                        </a>
+                        <a href="profile.html#orders" class="dropdown-item">
+                            <i class="ri-shopping-bag-line"></i>
+                            <span>My Orders</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="ri-logout-box-r-line"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                `;
+                
+                // Add logout functionality
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">Account</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="login.html" class="dropdown-item">
+                            <i class="ri-login-box-line"></i>
+                            <span>Login</span>
+                        </a>
+                        <a href="signup.html" class="dropdown-item">
+                            <i class="ri-user-add-line"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </div>
+                `;
+            }
+            
+            // Mobile auth section
+            if (currentUser) {
+                // User is logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-user-info">
+                        <div class="mobile-user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <div>
+                            <div class="mobile-user-name">${currentUser.firstName} ${currentUser.lastName}</div>
+                            <div class="mobile-user-email">${currentUser.email}</div>
+                        </div>
+                    </div>
+                    <div class="mobile-auth-buttons">
+                        <a href="profile.html" class="btn btn-outline">My Profile</a>
+                        <a href="orders.html" class="btn btn-outline">My Orders</a>
+                        <button class="btn btn-primary" id="mobileLogoutBtn">Logout</button>
+                    </div>
+                `;
+                
+                // Add logout functionality for mobile
+                document.getElementById('mobileLogoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('currentUser');
+            updateUserInterface();
+            // Close mobile menu if open
+            mobileMenu.classList.remove('open');
+        }
+        
+        // Initialize user interface
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserInterface();
+        });
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

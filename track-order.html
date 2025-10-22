@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyeonic | Track Your Order</title>
+    <link rel="icon" type="png" sizes="48x48" href="Eyeonic.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #6366f1;
+            --dark-900: #0f172a;
+            --dark-800: #1e293b;
+            --dark-700: #334155;
+            --dark-600: #475569;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+            --black: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--gray-100);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 100px;
+        }
+        
+        nav {
+            display: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .user-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .user-dropdown-btn:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-700);
+            display: none;
+        }
+        
+        .user-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 8px;
+            z-index: 100;
+            margin-top: 8px;
+        }
+        
+        .user-dropdown:hover .user-dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--gray-200);
+            margin: 8px 0;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.875rem;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--gray-300);
+            background-color: transparent;
+            color: var(--gray-700);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .mobile-menu-content {
+            position: relative;
+            background-color: var(--white);
+            width: 320px;
+            max-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 24px;
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            padding: 8px 0;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .mobile-nav-link:hover, .mobile-nav-link.active {
+            color: var(--primary);
+        }
+        
+        .mobile-auth-section {
+            padding: 24px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 24px;
+        }
+        
+        .mobile-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .mobile-user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .mobile-user-name {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+        
+        .mobile-user-email {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .mobile-auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .page-description {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Track Order Section */
+        .track-order-section {
+            padding: 80px 0;
+        }
+        
+        .track-order-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+        
+        .order-info-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 32px;
+        }
+        
+        .order-info-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .order-info-title i {
+            color: var(--primary);
+        }
+        
+        .order-details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .order-detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .order-detail-label {
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        
+        .order-detail-value {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        
+        .order-detail-value.status-pending {
+            color: #f59e0b;
+        }
+        
+        .order-detail-value.status-confirmed {
+            color: #10b981;
+        }
+        
+        .order-detail-value.status-packed {
+            color: #3b82f6;
+        }
+        
+        .order-detail-value.status-dispatched {
+            color: #8b5cf6;
+        }
+        
+        .order-detail-value.status-delivered {
+            color: #10b981;
+        }
+        
+        .order-detail-value.status-cancelled {
+            color: #ef4444;
+        }
+        
+        .timeline-container {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .timeline-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .timeline-title i {
+            color: var(--primary);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--gray-300);
+        }
+        
+        .timeline-step {
+            position: relative;
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+        }
+        
+        .timeline-step:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            left: -38px;
+            top: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-300);
+            color: var(--white);
+            z-index: 2;
+        }
+        
+        .timeline-step.completed .timeline-icon {
+            background-color: #10b981;
+        }
+        
+        .timeline-step.active .timeline-icon {
+            background-color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+            }
+        }
+        
+        .timeline-content {
+            background-color: var(--gray-50);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .timeline-step.completed .timeline-content,
+        .timeline-step.active .timeline-content {
+            background-color: rgba(59, 130, 246, 0.05);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .timeline-step-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        
+        .timeline-step-description {
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .timeline-step-date {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+        
+        .order-items-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .order-items-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .order-items-title i {
+            color: var(--primary);
+        }
+        
+        .order-items {
+            margin-bottom: 24px;
+        }
+        
+        .order-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .order-item-details {
+            flex: 1;
+        }
+        
+        .order-item-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .order-item-brand {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .order-item-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.875rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gray-300);
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gray-900);
+            color: var(--white);
+            padding: 48px 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .footer-brand {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        .footer-text {
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-800);
+            border-radius: 8px;
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--gray-700);
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            margin-bottom: 8px;
+        }
+        
+        .footer-link a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link a:hover {
+            color: var(--white);
+        }
+        
+        .footer-contact {
+            color: var(--gray-300);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+        }
+        
+        .footer-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-contact a:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-divider {
+            border-top: 1px solid var(--gray-800);
+            margin-top: 32px;
+            padding-top: 32px;
+            text-align: center;
+            color: var(--gray-400);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Media Queries */
+        @media (min-width: 480px) {
+            .order-details-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: row;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 32px;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .user-name {
+                display: block;
+            }
+            
+            .track-order-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .order-info-card {
+                grid-column: 1 / -1;
+            }
+            
+            .order-items-card {
+                grid-column: 1 / -1;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+            
+            .track-order-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .order-info-card {
+                grid-column: 1 / -1;
+            }
+            
+            .timeline-container {
+                grid-column: 1;
+            }
+            
+            .order-items-card {
+                grid-column: 2;
+                align-self: start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="frames.html" class="nav-link">Frames</a>
+                    <a href="lenses.html" class="nav-link">Lenses</a>
+                    <a href="brands.html" class="nav-link">Brands</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="compare.html" class="nav-link">Compare</a>
+                    <a href="contact.html" class="nav-link">Contact Us</a>
+                </nav>
+
+                <div class="header-actions">
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <!-- This will be populated by JavaScript -->
+                    </div>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuButton">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="backdrop" id="mobileMenuBackdrop"></div>
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                <button class="close-menu-btn" id="closeMobileMenu">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            
+            <nav class="mobile-nav">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="frames.html" class="mobile-nav-link">Frames</a>
+                <a href="lenses.html" class="mobile-nav-link">Lenses</a>
+                <a href="brands.html" class="mobile-nav-link">Brands</a>
+                <a href="compare.html" class="mobile-nav-link">Compare</a>
+                <a href="categories.html" class="mobile-nav-link">Categories</a>
+                <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+            </nav>
+            
+            <!-- Mobile Authentication Section -->
+            <div class="mobile-auth-section" id="mobileAuthSection">
+                <!-- This will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Track Your Order</h1>
+            <p class="page-description">Stay updated on your order status and delivery timeline</p>
+        </div>
+    </section>
+
+    <!-- Track Order Section -->
+    <section class="track-order-section">
+        <div class="container">
+            <div class="track-order-container">
+                <div class="order-info-card">
+                    <h2 class="order-info-title">
+                        <i class="ri-shopping-bag-line"></i>
+                        Order Information
+                    </h2>
+                    
+                    <div class="order-details-grid">
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Order ID:</span>
+                            <span class="order-detail-value" id="orderId">#EYE-123456</span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Customer Name:</span>
+                            <span class="order-detail-value" id="customerName">John Doe</span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Order Date:</span>
+                            <span class="order-detail-value" id="orderDate">June 15, 2025</span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Current Status:</span>
+                            <span class="order-detail-value" id="orderStatus">Processing</span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Shipping Address:</span>
+                            <span class="order-detail-value" id="shippingAddress">123 Main Street, New York, NY 10001</span>
+                        </div>
+                        <div class="order-detail-item">
+                            <span class="order-detail-label">Estimated Delivery:</span>
+                            <span class="order-detail-value" id="estimatedDelivery">June 20-22, 2025</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-container">
+                    <h2 class="timeline-title">
+                        <i class="ri-road-map-line"></i>
+                        Order Timeline
+                    </h2>
+                    
+                    <div class="timeline" id="orderTimeline">
+                        <!-- Timeline steps will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <div class="order-items-card">
+                    <h2 class="order-items-title">
+                        <i class="ri-file-list-line"></i>
+                        Order Items
+                    </h2>
+                    
+                    <div class="order-items" id="orderItems">
+                        <!-- Order items will be dynamically added here -->
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <a href="index.html" class="action-btn btn-primary">Continue Shopping</a>
+                        <a href="contact.html" class="action-btn btn-secondary">Contact Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-brand">Eyeonic</h4>
+                    <p class="footer-text">Your trusted partner for premium eyewear solutions. Discover the perfect blend of style, comfort, and clarity.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="social-link" target="_blank" >
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="https://x.com/i/flow/login?lang=en" class="social-link" target="_blank" >
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                        <a href="https://www.instagram.com/accounts/login/?hl=en" class="social-link" target="_blank" >
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="index.html">Home</a></li>
+                        <li class="footer-link"><a href="frames.html">Frames</a></li>
+                        <li class="footer-link"><a href="lenses.html">Lenses</a></li>
+                        <li class="footer-link"><a href="brands.html">Brands</a></li>
+                        <li class="footer-link"><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Customer Service</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="services.html#size-guide">Size Guide</a></li>
+                        <li class="footer-link"><a href="services.html#returns-policy">Returns Policy</a></li>
+                        <li class="footer-link"><a href="services.html#shipping-info">Shipping Info</a></li>
+                        <li class="footer-link"><a href="services.html#faq">FAQ</a></li>
+                        <li class="footer-link"><a href="track-order.html">Track Order</a></li>
+                        <li class="footer-link"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-contact">
+                        <p>Shop # 25,<br>Hydari Market North Nazimabad,<br>Karachi, Pakistan</p>
+                        <p>Phone: +92 304-2847550</p>
+                        <a href="mailto:info@eyeonic.com">info@eyeonic.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider">
+                <p>&copy; 2025 Eyeonic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Functionality
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+        
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        mobileMenuBackdrop.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        // User Authentication State Management
+        function updateUserInterface() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userDropdown = document.getElementById('userDropdown');
+            const mobileAuthSection = document.getElementById('mobileAuthSection');
+            
+            // Desktop dropdown
+            if (currentUser) {
+                // User is logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">${currentUser.firstName}</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="ri-user-line"></i>
+                            <span>My Profile</span>
+                        </a>
+                        <a href="profile.html#orders" class="dropdown-item">
+                            <i class="ri-shopping-bag-line"></i>
+                            <span>My Orders</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="ri-logout-box-r-line"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                `;
+                
+                // Add logout functionality
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">Account</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="login.html" class="dropdown-item">
+                            <i class="ri-login-box-line"></i>
+                            <span>Login</span>
+                        </a>
+                        <a href="signup.html" class="dropdown-item">
+                            <i class="ri-user-add-line"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </div>
+                `;
+            }
+            
+            // Mobile auth section
+            if (currentUser) {
+                // User is logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-user-info">
+                        <div class="mobile-user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <div>
+                            <div class="mobile-user-name">${currentUser.firstName} ${currentUser.lastName}</div>
+                            <div class="mobile-user-email">${currentUser.email}</div>
+                        </div>
+                    </div>
+                    <div class="mobile-auth-buttons">
+                        <a href="profile.html" class="btn btn-outline">My Profile</a>
+                        <a href="orders.html" class="btn btn-outline">My Orders</a>
+                        <button class="btn btn-primary" id="mobileLogoutBtn">Logout</button>
+                    </div>
+                `;
+                
+                // Add logout functionality for mobile
+                document.getElementById('mobileLogoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('currentUser');
+            updateUserInterface();
+            // Close mobile menu if open
+            mobileMenu.classList.remove('open');
+        }
+        
+        // Initialize user interface
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserInterface();
+            
+            // Get order ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('id');
+            
+            // Load order details
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            let order;
+            
+            if (orderId) {
+                order = orders.find(o => o.id === orderId);
+            } else if (orders.length > 0) {
+                // If no ID provided, use the most recent order
+                order = orders[orders.length - 1];
+            }
+            
+            if (order) {
+                displayOrderDetails(order);
+            } else {
+                // If no order found, show a message
+                document.querySelector('.page-title').textContent = 'Order Not Found';
+                document.querySelector('.page-description').textContent = 'We could not find your order details. Please check your order ID or contact customer support.';
+                document.querySelector('.track-order-container').innerHTML = `
+                    <div class="order-info-card" style="text-align: center; grid-column: 1 / -1;">
+                        <h2 class="order-info-title">
+                            <i class="ri-error-warning-line"></i>
+                            Order Not Found
+                        </h2>
+                        <p>We couldn't find an order with the provided ID. Please check your order confirmation email or contact our customer support.</p>
+                        <div class="action-buttons" style="justify-content: center; margin-top: 24px;">
+                            <a href="index.html" class="action-btn btn-primary">Continue Shopping</a>
+                            <a href="contact.html" class="action-btn btn-secondary">Contact Support</a>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+        
+        // Display order details
+        function displayOrderDetails(order) {
+            // Set order information
+            document.getElementById('orderId').textContent = `#EYE-${order.id.substring(order.id.length - 6)}`;
+            document.getElementById('customerName').textContent = order.userName || 'Customer';
+            document.getElementById('orderStatus').textContent = order.status.charAt(0).toUpperCase() + order.status.slice(1);
+            document.getElementById('orderStatus').className = `order-detail-value status-${order.status}`;
+            
+            // Set order date
+            const orderDate = new Date(order.orderDate);
+            document.getElementById('orderDate').textContent = orderDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Set shipping address
+            if (order.shippingInfo) {
+                document.getElementById('shippingAddress').textContent = 
+                    `${order.shippingInfo.address}, ${order.shippingInfo.city}, ${order.shippingInfo.state} ${order.shippingInfo.zipCode}`;
+            }
+            
+            // Calculate estimated delivery
+            const deliveryDate = new Date(order.orderDate);
+            let deliveryDays = 5;
+            if (order.shippingMethod === 'express') {
+                deliveryDays = 3;
+            } else if (order.shippingMethod === 'overnight') {
+                deliveryDays = 1;
+            }
+            
+            deliveryDate.setDate(deliveryDate.getDate() + deliveryDays);
+            const deliveryDateEnd = new Date(deliveryDate);
+            deliveryDateEnd.setDate(deliveryDateEnd.getDate() + 2);
+            
+            document.getElementById('estimatedDelivery').textContent = 
+                `${deliveryDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} - 
+                 ${deliveryDateEnd.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
+            
+            // Set order items
+            const orderItems = document.getElementById('orderItems');
+            orderItems.innerHTML = '';
+            
+            order.items.forEach(item => {
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                orderItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="order-item-image">
+                    <div class="order-item-details">
+                        <h4 class="order-item-title">${item.name}</h4>
+                        <p class="order-item-brand">${item.brand}</p>
+                        <p class="order-item-price">$${item.price.toFixed(2)} × ${item.quantity}</p>
+                    </div>
+                `;
+                orderItems.appendChild(orderItem);
+            });
+            
+            // Create timeline
+            createTimeline(order);
+        }
+        
+        // Create order timeline
+        function createTimeline(order) {
+            const timeline = document.getElementById('orderTimeline');
+            timeline.innerHTML = '';
+            
+            // Define timeline steps
+            const timelineSteps = [
+                {
+                    id: 'placed',
+                    title: 'Order Placed',
+                    description: 'Your order has been successfully placed.',
+                    icon: 'ri-shopping-cart-line',
+                    date: order.orderDate
+                },
+                {
+                    id: 'confirmed',
+                    title: 'Order Confirmed',
+                    description: 'We have confirmed your order and are preparing it for shipment.',
+                    icon: 'ri-checkbox-circle-line',
+                    date: order.confirmedDate || null
+                },
+                {
+                    id: 'packed',
+                    title: 'Order Packed',
+                    description: 'Your items have been carefully packed and are ready for dispatch.',
+                    icon: 'ri-box-3-line',
+                    date: order.packedDate || null
+                },
+                {
+                    id: 'dispatched',
+                    title: 'Order Dispatched',
+                    description: 'Your order has been dispatched and is on its way to you.',
+                    icon: 'ri-truck-line',
+                    date: order.dispatchedDate || null
+                },
+                {
+                    id: 'delivered',
+                    title: 'Order Delivered',
+                    description: 'Your order has been successfully delivered.',
+                    icon: 'ri-home-smile-line',
+                    date: order.deliveredDate || null
+                }
+            ];
+            
+            // Determine current step based on order status
+            let currentStepIndex = 0;
+            switch(order.status) {
+                case 'pending':
+                    currentStepIndex = 0;
+                    break;
+                case 'confirmed':
+                    currentStepIndex = 1;
+                    break;
+                case 'packed':
+                    currentStepIndex = 2;
+                    break;
+                case 'dispatched':
+                    currentStepIndex = 3;
+                    break;
+                case 'delivered':
+                    currentStepIndex = 4;
+                    break;
+                case 'cancelled':
+                    currentStepIndex = -1; // Special case for cancelled orders
+                    break;
+            }
+            
+            // Create timeline steps
+            timelineSteps.forEach((step, index) => {
+                const timelineStep = document.createElement('div');
+                
+                // Determine step status
+                let stepStatus = '';
+                if (currentStepIndex === -1) {
+                    // Order is cancelled
+                    stepStatus = index === 0 ? 'completed' : '';
+                } else if (index < currentStepIndex) {
+                    stepStatus = 'completed';
+                } else if (index === currentStepIndex) {
+                    stepStatus = 'active';
+                }
+                
+                timelineStep.className = `timeline-step ${stepStatus}`;
+                
+                // Format date if available
+                let dateText = 'Not yet updated';
+                if (step.date) {
+                    const date = new Date(step.date);
+                    dateText = date.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                }
+                
+                timelineStep.innerHTML = `
+                    <div class="timeline-icon">
+                        <i class="${step.icon}"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-step-title">${step.title}</h3>
+                        <p class="timeline-step-description">${step.description}</p>
+                        <p class="timeline-step-date">${dateText}</p>
+                    </div>
+                `;
+                
+                timeline.appendChild(timelineStep);
+            });
+            
+            // If order is cancelled, add a cancelled step
+            if (order.status === 'cancelled') {
+                const cancelledStep = document.createElement('div');
+                cancelledStep.className = 'timeline-step active';
+                cancelledStep.innerHTML = `
+                    <div class="timeline-icon" style="background-color: #ef4444;">
+                        <i class="ri-close-circle-line"></i>
+                    </div>
+                    <div class="timeline-content" style="background-color: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444;">
+                        <h3 class="timeline-step-title">Order Cancelled</h3>
+                        <p class="timeline-step-description">This order has been cancelled.</p>
+                        <p class="timeline-step-date">${order.cancelledDate ? new Date(order.cancelledDate).toLocaleDateString('en-US', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        }) : 'Not specified'}</p>
+                    </div>
+                `;
+                timeline.appendChild(cancelledStep);
+            }
+        }
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>

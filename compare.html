@@ -1,0 +1,3082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyeonic | Compare Products</title>
+    <link rel="icon" type="png" sizes="48x48" href="Eyeonic.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #6366f1;
+            --dark-900: #0f172a;
+            --dark-800: #1e293b;
+            --dark-700: #334155;
+            --dark-600: #475569;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+            --black: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--gray-100);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 100px;
+        }
+        
+        nav {
+            display: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* User Dropdown */
+.user-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.user-dropdown-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.user-dropdown-btn:hover {
+    background-color: var(--gray-100);
+}
+
+.user-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+}
+
+.user-name {
+    font-weight: 500;
+    color: var(--gray-700);
+    display: none;
+}
+
+.user-dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: var(--white);
+    min-width: 200px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 8px;
+    z-index: 100;
+    margin-top: 8px;
+}
+
+.user-dropdown:hover .user-dropdown-content {
+    display: block;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--gray-700);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--gray-100);
+}
+
+.dropdown-item i {
+    width: 20px;
+    text-align: center;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--gray-200);
+    margin: 8px 0;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+/* Mobile Auth Section */
+.mobile-auth-section {
+    padding: 24px;
+    border-top: 1px solid var(--gray-200);
+    margin-top: 24px;
+}
+
+.mobile-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.mobile-user-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+}
+
+.mobile-user-name {
+    font-weight: 500;
+    color: var(--gray-900);
+}
+
+.mobile-user-email {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.mobile-auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Media Queries for User Dropdown */
+@media (min-width: 768px) {
+    .user-name {
+        display: block;
+    }
+}
+
+        /* Compare Notification */
+        .compare-notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--white);
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(120%);
+            transition: transform 2.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .compare-notification.show {
+            transform: translateX(0);
+        }
+        
+        .compare-notification i {
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .notification-message {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .view-comparison {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .mobile-menu-content {
+            position: relative;
+            background-color: var(--white);
+            width: 320px;
+            max-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 24px;
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            padding: 8px 0;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .mobile-nav-link:hover, .mobile-nav-link.active {
+            color: var(--primary);
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .page-description {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 64px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+        }
+        
+        .section-description {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            max-width: 32rem;
+            margin: 0 auto 48px;
+        }
+        
+        /* Comparison Section */
+        .comparison-section {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 48px;
+        }
+        
+        .comparison-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        
+        .comparison-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+        
+        .clear-comparison {
+            background: none;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-600);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+        
+        .clear-comparison:hover {
+            background-color: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+        
+        .comparison-container {
+            overflow-x: auto;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            min-width: 800px;
+            border-collapse: collapse;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .comparison-table th {
+            background-color: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .feature-category {
+            background-color: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        
+        .product-column {
+            width: 200px;
+            vertical-align: top;
+        }
+        
+        .product-card {
+            text-align: center;
+            padding: 16px;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            background-color: var(--white);
+        }
+        
+        .product-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 16px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        
+        .product-brand {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .product-price {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        .product-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            margin-bottom: 16px;
+        }
+        
+        .remove-product {
+            background: none;
+            border: 1px solid var(--gray-300);
+            color: var(--gray-600);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        
+        .remove-product:hover {
+            background-color: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+        
+        .empty-column {
+            text-align: center;
+            padding: 40px 16px;
+            color: var(--gray-500);
+            border: 2px dashed var(--gray-300);
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        
+        .empty-column:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .empty-column i {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+        
+        .feature-value {
+            font-size: 0.875rem;
+            color: var(--gray-700);
+        }
+        
+        .feature-good {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .feature-average {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .feature-poor {
+            color: #ef4444;
+            font-weight: 600;
+        }
+        
+        /* Product Selection */
+        .product-selection {
+            background-color: var(--gray-50);
+            border-radius: 16px;
+            padding: 32px;
+        }
+        
+        .selection-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        
+        .product-card-select {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .product-card-select:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card-select.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+        
+        .product-image-select {
+            width: 100%;
+            height: 160px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .product-image-select img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-name-select {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        
+        .product-brand-select {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .product-price-select {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        
+        .product-rating-select {
+            display: flex;
+            align-items: center;
+            color: #fbbf24;
+            margin-bottom: 16px;
+        }
+        
+        .select-product-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .select-product-btn:hover {
+            background: #2563eb;
+        }
+        
+        .select-product-btn.selected {
+            background: #10b981;
+        }
+        
+        .select-product-btn.disabled {
+            background: var(--gray-400);
+            cursor: not-allowed;
+        }
+        
+        /* Comparison Algorithm Info */
+        .algorithm-info {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 48px;
+        }
+        
+        .algorithm-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+        }
+        
+        .algorithm-description {
+            color: var(--gray-600);
+            margin-bottom: 24px;
+        }
+        
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        .criteria-card {
+            background-color: var(--gray-50);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .criteria-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .criteria-title i {
+            color: var(--primary);
+        }
+        
+        .criteria-description {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.875rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cart-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .cart-item-brand {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .cart-item-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--gray-300);
+            background: var(--white);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .quantity {
+            margin: 0 8px;
+            font-weight: 600;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            cursor: pointer;
+            margin-left: auto;
+        }
+        
+        .cart-footer {
+            padding: 24px;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--gray-500);
+        }
+        
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gray-900);
+            color: var(--white);
+            padding: 48px 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .footer-brand {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        .footer-text {
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-800);
+            border-radius: 8px;
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--gray-700);
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            margin-bottom: 8px;
+        }
+        
+        .footer-link a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link a:hover {
+            color: var(--white);
+        }
+        
+        .footer-contact {
+            color: var(--gray-300);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+        }
+        
+        .footer-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-contact a:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-divider {
+            border-top: 1px solid var(--gray-800);
+            margin-top: 32px;
+            padding-top: 32px;
+            text-align: center;
+            color: var(--gray-400);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Media Queries */
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .criteria-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 32px;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .criteria-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+            </a>
+            
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="frames.html" class="nav-link">Frames</a>
+                <a href="lenses.html" class="nav-link">Lenses</a>
+                <a href="brands.html" class="nav-link">Brands</a>
+                <a href="categories.html" class="nav-link">Categories</a>
+                <a href="compare.html" class="nav-link active">Compare</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-icon" id="cartButton">
+                    <i class="ri-shopping-cart-line"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                
+                <!-- User Dropdown -->
+                <div class="user-dropdown" id="userDropdown">
+                    <!-- This will be populated by JavaScript -->
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuButton">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <!-- Compare Notification -->
+    <div class="compare-notification" id="compareNotification">
+        <i class="ri-scales-3-line"></i>
+        <div class="notification-content">
+            <div class="notification-title">Product Added to Comparison</div>
+            <div class="notification-message" id="notificationMessage">Product has been added to your comparison list</div>
+        </div>
+        <a href="compare.html" class="view-comparison">View Comparison</a>
+    </div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <div class="backdrop" id="mobileMenuBackdrop"></div>
+    <div class="mobile-menu-content">
+        <div class="mobile-menu-header">
+            <a href="index.html" class="logo">
+                <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+            </a>
+            <button class="close-menu-btn" id="closeMobileMenu">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+        
+        <nav class="mobile-nav">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="frames.html" class="mobile-nav-link">Frames</a>
+                <a href="lenses.html" class="mobile-nav-link">Lenses</a>
+                <a href="brands.html" class="mobile-nav-link">Brands</a>
+                <a href="compare.html" class="mobile-nav-link">Compare</a>
+                <a href="categories.html" class="mobile-nav-link">Categories</a>
+                <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+        </nav>
+        
+        <!-- Mobile Authentication Section -->
+        <div class="mobile-auth-section" id="mobileAuthSection">
+            <!-- This will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Product Comparison</h1>
+            <p class="page-description">Compare eyewear products side by side to make the best choice for your needs</p>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section>
+        <div class="container">
+            <div class="comparison-section">
+                <div class="comparison-header">
+                    <h2 class="comparison-title">Product Comparison</h2>
+                    <button class="clear-comparison" id="clearComparison">Clear All</button>
+                </div>
+                
+                <div class="comparison-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;">Features</th>
+                                <th class="product-column">
+                                    <div class="product-card" id="product1">
+                                        <!-- Product 1 will be dynamically added here -->
+                                        <div class="empty-column" data-slot="1">
+                                            <i class="ri-add-line"></i>
+                                            <p>Add Product</p>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th class="product-column">
+                                    <div class="product-card" id="product2">
+                                        <!-- Product 2 will be dynamically added here -->
+                                        <div class="empty-column" data-slot="2">
+                                            <i class="ri-add-line"></i>
+                                            <p>Add Product</p>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th class="product-column">
+                                    <div class="product-card" id="product3">
+                                        <!-- Product 3 will be dynamically added here -->
+                                        <div class="empty-column" data-slot="3">
+                                            <i class="ri-add-line"></i>
+                                            <p>Add Product</p>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th class="product-column">
+                                    <div class="product-card" id="product4">
+                                        <!-- Product 4 will be dynamically added here -->
+                                        <div class="empty-column" data-slot="4">
+                                            <i class="ri-add-line"></i>
+                                            <p>Add Product</p>
+                                        </div>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Frame Features -->
+                            <tr>
+                                <td class="feature-category" colspan="5">Frame Features</td>
+                            </tr>
+                            <tr>
+                                <td>Frame Material</td>
+                                <td class="feature-value" id="p1-frame-material">-</td>
+                                <td class="feature-value" id="p2-frame-material">-</td>
+                                <td class="feature-value" id="p3-frame-material">-</td>
+                                <td class="feature-value" id="p4-frame-material">-</td>
+                            </tr>
+                            <tr>
+                                <td>Frame Weight</td>
+                                <td class="feature-value" id="p1-frame-weight">-</td>
+                                <td class="feature-value" id="p2-frame-weight">-</td>
+                                <td class="feature-value" id="p3-frame-weight">-</td>
+                                <td class="feature-value" id="p4-frame-weight">-</td>
+                            </tr>
+                            <tr>
+                                <td>Frame Type</td>
+                                <td class="feature-value" id="p1-frame-type">-</td>
+                                <td class="feature-value" id="p2-frame-type">-</td>
+                                <td class="feature-value" id="p3-frame-type">-</td>
+                                <td class="feature-value" id="p4-frame-type">-</td>
+                            </tr>
+                            <tr>
+                                <td>Hinge Type</td>
+                                <td class="feature-value" id="p1-hinge-type">-</td>
+                                <td class="feature-value" id="p2-hinge-type">-</td>
+                                <td class="feature-value" id="p3-hinge-type">-</td>
+                                <td class="feature-value" id="p4-hinge-type">-</td>
+                            </tr>
+                            
+                            <!-- Lens Features -->
+                            <tr>
+                                <td class="feature-category" colspan="5">Lens Features</td>
+                            </tr>
+                            <tr>
+                                <td>Lens Material</td>
+                                <td class="feature-value" id="p1-lens-material">-</td>
+                                <td class="feature-value" id="p2-lens-material">-</td>
+                                <td class="feature-value" id="p3-lens-material">-</td>
+                                <td class="feature-value" id="p4-lens-material">-</td>
+                            </tr>
+                            <tr>
+                                <td>UV Protection</td>
+                                <td class="feature-value" id="p1-uv-protection">-</td>
+                                <td class="feature-value" id="p2-uv-protection">-</td>
+                                <td class="feature-value" id="p3-uv-protection">-</td>
+                                <td class="feature-value" id="p4-uv-protection">-</td>
+                            </tr>
+                            <tr>
+                                <td>Blue Light Filter</td>
+                                <td class="feature-value" id="p1-blue-light">-</td>
+                                <td class="feature-value" id="p2-blue-light">-</td>
+                                <td class="feature-value" id="p3-blue-light">-</td>
+                                <td class="feature-value" id="p4-blue-light">-</td>
+                            </tr>
+                            <tr>
+                                <td>Polarization</td>
+                                <td class="feature-value" id="p1-polarization">-</td>
+                                <td class="feature-value" id="p2-polarization">-</td>
+                                <td class="feature-value" id="p3-polarization">-</td>
+                                <td class="feature-value" id="p4-polarization">-</td>
+                            </tr>
+                            
+                            <!-- Performance -->
+                            <tr>
+                                <td class="feature-category" colspan="5">Performance</td>
+                            </tr>
+                            <tr>
+                                <td>Comfort Rating</td>
+                                <td class="feature-value" id="p1-comfort">-</td>
+                                <td class="feature-value" id="p2-comfort">-</td>
+                                <td class="feature-value" id="p3-comfort">-</td>
+                                <td class="feature-value" id="p4-comfort">-</td>
+                            </tr>
+                            <tr>
+                                <td>Durability</td>
+                                <td class="feature-value" id="p1-durability">-</td>
+                                <td class="feature-value" id="p2-durability">-</td>
+                                <td class="feature-value" id="p3-durability">-</td>
+                                <td class="feature-value" id="p4-durability">-</td>
+                            </tr>
+                            <tr>
+                                <td>Style Versatility</td>
+                                <td class="feature-value" id="p1-style">-</td>
+                                <td class="feature-value" id="p2-style">-</td>
+                                <td class="feature-value" id="p3-style">-</td>
+                                <td class="feature-value" id="p4-style">-</td>
+                            </tr>
+                            
+                            <!-- Value -->
+                            <tr>
+                                <td class="feature-category" colspan="5">Value</td>
+                            </tr>
+                            <tr>
+                                <td>Price</td>
+                                <td class="feature-value" id="p1-price">-</td>
+                                <td class="feature-value" id="p2-price">-</td>
+                                <td class="feature-value" id="p3-price">-</td>
+                                <td class="feature-value" id="p4-price">-</td>
+                            </tr>
+                            <tr>
+                                <td>Warranty</td>
+                                <td class="feature-value" id="p1-warranty">-</td>
+                                <td class="feature-value" id="p2-warranty">-</td>
+                                <td class="feature-value" id="p3-warranty">-</td>
+                                <td class="feature-value" id="p4-warranty">-</td>
+                            </tr>
+                            <tr>
+                                <td>Overall Value</td>
+                                <td class="feature-value" id="p1-value">-</td>
+                                <td class="feature-value" id="p2-value">-</td>
+                                <td class="feature-value" id="p3-value">-</td>
+                                <td class="feature-value" id="p4-value">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Product Selection -->
+            <div class="product-selection">
+                <h3 class="selection-title">Select Products to Compare</h3>
+                <div class="products-grid" id="productsSelectionGrid">
+                    <!-- Products will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Comparison Algorithm Info -->
+            <div class="algorithm-info">
+                <h3 class="algorithm-title">How We Compare Products</h3>
+                <p class="algorithm-description">Our comparison algorithm evaluates products based on multiple criteria to help you make an informed decision:</p>
+                
+                <div class="criteria-grid">
+                    <div class="criteria-card">
+                        <h4 class="criteria-title">
+                            <i class="ri-shield-check-line"></i>
+                            Quality Assessment
+                        </h4>
+                        <p class="criteria-description">We evaluate materials, construction quality, and durability based on manufacturer specifications and user reviews.</p>
+                    </div>
+                    
+                    <div class="criteria-card">
+                        <h4 class="criteria-title">
+                            <i class="ri-eye-line"></i>
+                            Performance Metrics
+                        </h4>
+                        <p class="criteria-description">Lens clarity, UV protection, blue light filtering, and optical performance are measured against industry standards.</p>
+                    </div>
+                    
+                    <div class="criteria-card">
+                        <h4 class="criteria-title">
+                            <i class="ri-user-smile-line"></i>
+                            Comfort & Fit
+                        </h4>
+                        <p class="criteria-description">We analyze weight distribution, nose pad design, and adjustability based on ergonomic principles and user feedback.</p>
+                    </div>
+                    
+                    <div class="criteria-card">
+                        <h4 class="criteria-title">
+                            <i class="ri-price-tag-3-line"></i>
+                            Value Analysis
+                        </h4>
+                        <p class="criteria-description">Price is evaluated against features, brand reputation, warranty, and long-term value to determine overall worth.</p>
+                    </div>
+                    
+                    <div class="criteria-card">
+                        <h4 class="criteria-title">
+                            <i class="ri-award-line"></i>
+                            Brand Reputation
+                        </h4>
+                        <p class="criteria-description">We consider brand history, customer service quality, and industry recognition in our assessment.</p>
+                    </div>
+                    
+                    <div class="criteria-card">
+                        <h4 class="criteria-title">
+                            <i class="ri-heart-line"></i>
+                            User Satisfaction
+                        </h4>
+                        <p class="criteria-description">Real customer reviews, ratings, and feedback are aggregated to gauge overall user satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Your Cart</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+            <div class="empty-cart">
+                <i class="ri-shopping-cart-line"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-brand">Eyeonic</h4>
+                    <p class="footer-text">Your trusted partner for premium eyewear solutions. Discover the perfect blend of style, comfort, and clarity.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="social-link" target="_blank" >
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="https://x.com/i/flow/login?lang=en" class="social-link" target="_blank" >
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                        <a href="https://www.instagram.com/accounts/login/?hl=en" class="social-link" target="_blank" >
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="index.html">Home</a></li>
+                        <li class="footer-link"><a href="frames.html">Frames</a></li>
+                        <li class="footer-link"><a href="lenses.html">Lenses</a></li>
+                        <li class="footer-link"><a href="brands.html">Brands</a></li>
+                        <li class="footer-link"><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Customer Service</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="services.html#size-guide">Size Guide</a></li>
+                        <li class="footer-link"><a href="services.html#returns-policy">Returns Policy</a></li>
+                        <li class="footer-link"><a href="services.html#shipping-info">Shipping Info</a></li>
+                        <li class="footer-link"><a href="services.html#faq">FAQ</a></li>
+                        <li class="footer-link"><a href="track-order.html">Track Order</a></li>
+                        <li class="footer-link"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-contact">
+                        <p>Shop # 25,<br>Hydari Market North Nazimabad,<br>Karachi, Pakistan</p>
+                        <p>Phone: +92 304-2847550</p>
+                        <a href="mailto:info@eyeonic.com">info@eyeonic.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider">
+                <p>&copy; 2025 Eyeonic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+<script>
+    // Product Database - This contains all products from all pages
+    const allProducts = [
+        // Products from index.html
+        { id: '1', name: 'Ray-Ban Aviator Classic', brand: 'Ray-Ban', price: 154.00, image: 'https://images.ray-ban.com/is/image/RayBan/8056597259811__002.png?impolicy=RB_Product_clone&width=400&bgc=%23f2f2f2', category: 'frames', page: 'frames.html', type: 'sunglasses', 
+          features: {
+            frameMaterial: 'Metal Alloy',
+            frameWeight: '28g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Good',
+            style: 'Versatile',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '2', name: 'Oakley Holbrook', brand: 'Oakley', price: 186.00, image: 'https://cdn.absolute-snow.co.uk/fullsize/img_C-75136-BLK3_00.jpg', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'O-Matter',
+            frameWeight: '26g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Plutonite',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Excellent',
+            style: 'Sporty',
+            warranty: 'Lifetime',
+            value: 'Excellent'
+          }
+        },
+        { id: '3', name: 'Prada PR 15WV', brand: 'Prada', price: 312.00, image: 'https://www.alensa.com/imagesCdn/41852/63832-800x600.jpg', category: 'frames', page: 'frames.html', type: 'prescription',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '32g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'CR-39',
+            uvProtection: '99% UV400',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Fashion',
+            warranty: '1 year',
+            value: 'Average'
+          }
+        },
+        { id: '4', name: 'Tom Ford FT0237', brand: 'Tom Ford', price: 425.00, image: 'https://images.edel-optics.com/eoProductsGlassesSunglasses/640/nobg/Tom-Ford-FT0237-01D.jpg', category: 'frames', page: 'frames.html', type: 'prescription',
+          features: {
+            frameMaterial: 'Acetate & Metal',
+            frameWeight: '30g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Very Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Premium'
+          }
+        },
+        { id: '101', name: 'Biofinity Toric', brand: 'CooperVision', price: 89.99, image: 'https://coopervision.com/sites/coopervision.com/files/product-box-images/990x800_biofinitytoric_0.png', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Silicone Hydrogel',
+            uvProtection: 'No',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Excellent',
+            durability: '1 month',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Very Good'
+          }
+        },
+        { id: '113', name: 'Acuvue Oasys 1-Day', brand: 'Johnson & Johnson', price: 79.99, image: 'https://assets2.opsm.com/cdn-record-files/contactlenses/8b2664a7-2b25-4aec-bb29-ae9f0102e28d/JJJJACO1DHXS090__shad__qt.png?impolicy=OP_PDP_EXT', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Silicone Hydrogel',
+            uvProtection: 'Yes',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: '1 day',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Good'
+          }
+        },
+        { id: '114', name: 'Air Optix Colors', brand: 'Alcon', price: 69.99, image: 'https://www.myalcon.com/sites/g/files/rbvwei2521/files/2024-03/image-container.png', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Silicone Hydrogel',
+            uvProtection: 'No',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Good',
+            durability: '1 month',
+            style: 'Color',
+            warranty: 'N/A',
+            value: 'Average'
+          }
+        },
+        { id: '103', name: 'Dailies AquaComfort Plus', brand: 'Alcon', price: 59.99, image: 'https://www.opticontacts.com/cart/images/items/DACP_90pk_1000x667.jpg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Nelfilcon A',
+            uvProtection: 'No',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: '1 day',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Good'
+          }
+        },
+
+        // Additional products from frames.html
+        { id: '5', name: 'Gucci GG0398O', brand: 'Gucci', price: 380.00, image: 'https://www.eyespecs.com/gallery-option/554277924/1/gucci-mens-eyeglasses-gg0398o-gg-0398-o-rimless-optical-frame-gold-green-red-002-lens-58-bridge-15-temple-150mm-889652173801-1.jpg', category: 'frames', page: 'frames.html', type: 'prescription',
+          features: {
+            frameMaterial: 'Titanium',
+            frameWeight: '24g',
+            frameType: 'Rimless',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: 'Excellent',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '6', name: 'Versace VE4385', brand: 'Versace', price: 350.00, image: 'https://dbiyorq10n2b9.cloudfront.net/product-images/CSUNVER0250/JF57ab5kg7LHFBvcvBfSgKtXZYE4LpCOROZjiBK2_1757426256_1757433642.webp', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '34g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Fashion',
+            warranty: '1 year',
+            value: 'Average'
+          }
+        },
+        { id: '7', name: 'Warby Parker Haskell', brand: 'Warby Parker', price: 145.00, image: 'https://i.ebayimg.com/images/g/FdIAAOSwIoplP9gN/s-l400.jpg', category: 'frames', page: 'frames.html', type: 'prescription',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '28g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: 'Good',
+            style: 'Classic',
+            warranty: '1 year',
+            value: 'Excellent'
+          }
+        },
+        { id: '8', name: 'Maui Jim Peahi', brand: 'Maui Jim', price: 269.00, image: 'https://s3.us-east-2.amazonaws.com/merchawards/images/thumbs/1045303_maui-jim-peahi-polarized-sunglasses-bluematte-black_550.jpeg', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Grilamid',
+            frameWeight: '26g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Very Good',
+            style: 'Sporty',
+            warranty: '2 years',
+            value: 'Very Good'
+          }
+        },
+        { id: '9', name: 'Ray-Ban Wayfarer', brand: 'Ray-Ban', price: 189.00, image: 'https://eyeshades.pk/cdn/shop/files/RB2132601-32_2.jpg?v=1712112385', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '30g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Good',
+            style: 'Classic',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '10', name: 'Oakley Frogskins', brand: 'Oakley', price: 219.00, image: 'https://assets2.oakley.com/cdn-record-files-pi/a2cd5af8-984e-4086-9a13-b01a009b62bf/52e1fc2e-8735-44fe-be2c-b01a00b0db7b/0OO9289__928901__P21__shad__qt.png?impolicy=OO_ratio&width=3000', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'O-Matter',
+            frameWeight: '24g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Plutonite',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Excellent',
+            style: 'Retro',
+            warranty: 'Lifetime',
+            value: 'Very Good'
+          }
+        },
+        { id: '11', name: 'Prada PR 19WS', brand: 'Prada', price: 395.00, image: 'https://img.edel-optics.co.uk/eoProductsGlassesSunglasses/640/nobg/Prada-PR-19WS-1AB5S0.jpg', category: 'frames', page: 'frames.html', type: 'prescription',
+          features: {
+            frameMaterial: 'Titanium',
+            frameWeight: '22g',
+            frameType: 'Rimless',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Excellent',
+            durability: 'Excellent',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Premium'
+          }
+        },
+        { id: '12', name: 'Gucci GG0398O', brand: 'Gucci', price: 420.00, image: 'https://webassets.ashford.com/images/web/gucci_sunglasses/GG0397S-005_FXA.jpg', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '32g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+
+        // Sunglasses from frames.html
+        { id: '13', name: 'Ray-Ban Aviator Sunglasses', brand: 'Ray-Ban', price: 162.00, image: 'https://dreamspakistan.com/cdn/shop/files/73099_1.webp?v=1749826380', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Metal Alloy',
+            frameWeight: '26g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Good',
+            style: 'Classic',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '14', name: 'Oakley Holbrook Mix Sunglasses', brand: 'Oakley', price: 195.00, image: 'https://eyesports.com.au/cdn/shop/products/Holbrook-Mix-Polished-Black.jpg?v=1625027085&width=1000', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'O-Matter',
+            frameWeight: '28g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Plutonite',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Excellent',
+            style: 'Sporty',
+            warranty: 'Lifetime',
+            value: 'Very Good'
+          }
+        },
+        { id: '15', name: 'Prada Linea Rossa Sunglasses', brand: 'Prada', price: 345.00, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-Qb1BjTHIxwFCxQ-gEduqWNDEYUnfgaRbaw&s', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Metal',
+            frameWeight: '30g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Sport Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '16', name: 'Gucci GG1397S Sunglasses', brand: 'Gucci', price: 420.00, image: 'https://woweye.in/cdn/shop/files/0_1_e1864539-0893-417d-aebf-4d02826f90be_1200x.png?v=1749902473', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '34g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '17', name: 'Versace Medusa Sun Sunglasses', brand: 'Versace', price: 375.00, image: 'https://mrmoney.co.nz/cdn/shop/files/Untitleddesign-9.png?v=1759450244', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Metal',
+            frameWeight: '32g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '1 year',
+            value: 'Average'
+          }
+        },
+        { id: '18', name: 'Tom Ford FT0613 Sunglasses', brand: 'Tom Ford', price: 495.00, image: 'https://images.brownthomas.com/bta/2000076565_01.jpg?$pdp_zoom$', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '36g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Very Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Premium'
+          }
+        },
+        { id: '19', name: 'Maui Jim Ho\'okipa Sunglasses', brand: 'Maui Jim', price: 289.00, image: 'https://assets.basspro.com/image/upload/f_auto/dpr_2.0/t_Prod_PLPThumb/c_scale,w_220/v1/ProductImages/850/smokegreybluehawaiimirror_60754_main?_a=DAJHqpDaZAAB', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Grilamid',
+            frameWeight: '28g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Very Good',
+            style: 'Sporty',
+            warranty: '2 years',
+            value: 'Very Good'
+          }
+        },
+        { id: '20', name: 'Warby Parker Desmond Sunglasses', brand: 'Warby Parker', price: 165.00, image: 'https://www.hollywoodreporter.com/wp-content/uploads/2021/07/warby-parker-entireworld-hatcher-green-EMBED-2021.jpg?w=1024', category: 'frames', page: 'frames.html', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '30g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: 'Good',
+            style: 'Classic',
+            warranty: '1 year',
+            value: 'Excellent'
+          }
+        },
+
+        // Lenses from lenses.html
+        { id: '102', name: 'Air Optix Aqua Multifocal', brand: 'Air Optix', price: 79.99, image: 'Images/Air Optix Aqua Multifocal.jpeg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Lotrafilcon B',
+            uvProtection: 'No',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: '1 month',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Good'
+          }
+        },
+        { id: '104', name: 'Biofinity Toric', brand: 'Biofinity', price: 99.99, image: 'Images/Biofinity Toric.png', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Comfilcon A',
+            uvProtection: 'No',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Excellent',
+            durability: '1 month',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Very Good'
+          }
+        },
+        { id: '105', name: 'Bausch & Lomb Ultra', brand: 'Bausch & Lomb', price: 69.99, image: 'Images/Bausch & Lomb Ultra.jpg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Samfilcon A',
+            uvProtection: 'Yes',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: '1 month',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Good'
+          }
+        },
+        { id: '106', name: 'Acuvue Vita for Astigmatism', brand: 'Acuvue', price: 109.99, image: 'Images/Acuvue Vita for Astigmatism.png', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Senofilcon C',
+            uvProtection: 'Yes',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Excellent',
+            durability: '1 month',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Very Good'
+          }
+        },
+        { id: '107', name: 'Opti-Free Puremoist Solution', brand: 'Opti-Free', price: 14.99, image: 'Images/Opti-Free Puremoist Solution.jpeg', category: 'lenses', page: 'lenses.html', type: 'solutions',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Lens Solution',
+            hingeType: 'N/A',
+            lensMaterial: 'N/A',
+            uvProtection: 'N/A',
+            blueLight: 'N/A',
+            polarization: 'N/A',
+            comfort: 'N/A',
+            durability: '12 months',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Excellent'
+          }
+        },
+        { id: '108', name: 'FreshLook Colorblends', brand: 'FreshLook', price: 49.99, image: 'Images/FreshLook Colorblends.jpg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Phemfilcon A',
+            uvProtection: 'No',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Good',
+            durability: '1 month',
+            style: 'Color',
+            warranty: 'N/A',
+            value: 'Average'
+          }
+        },
+        { id: '109', name: 'MyDay Daily Disposable', brand: 'CooperVision', price: 74.99, image: 'Images/MyDay Daily Disposable.png', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Stenfilcon A',
+            uvProtection: 'Yes',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Excellent',
+            durability: '1 day',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Very Good'
+          }
+        },
+        { id: '110', name: 'Acuvue Oasys for Astigmatism', brand: 'Acuvue', price: 119.99, image: 'Images/Acuvue Oasys for Astigmatism.jpeg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Senofilcon A',
+            uvProtection: 'Yes',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Excellent',
+            durability: '2 weeks',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Very Good'
+          }
+        },
+        { id: '111', name: 'Bausch & Lomb Ultra Multifocal', brand: 'Bausch & Lomb', price: 129.99, image: 'Images/Bausch & Lomb Ultra Multifocal.jpeg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Contact Lens',
+            hingeType: 'N/A',
+            lensMaterial: 'Samfilcon A',
+            uvProtection: 'Yes',
+            blueLight: 'No',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: '1 month',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Good'
+          }
+        },
+        { id: '112', name: 'Bausch & Lomb Renu Solution', brand: 'Bausch & Lomb', price: 12.99, image: 'Images/Bausch & Lomb Renu Solution.jpeg', category: 'lenses', page: 'lenses.html', type: 'solutions',
+          features: {
+            frameMaterial: 'N/A',
+            frameWeight: 'N/A',
+            frameType: 'Lens Solution',
+            hingeType: 'N/A',
+            lensMaterial: 'N/A',
+            uvProtection: 'N/A',
+            blueLight: 'N/A',
+            polarization: 'N/A',
+            comfort: 'N/A',
+            durability: '12 months',
+            style: 'N/A',
+            warranty: 'N/A',
+            value: 'Excellent'
+          }
+        },
+
+        // Products from brands.html
+        { id: '201', name: 'Ray-Ban Clubmaster', brand: 'Ray-Ban', price: 165.00, image: 'https://www.occhialando.eu/image/cache/data/luxottica_13/ray-ban-rb-3716-clubmaster-metal-9254g6-silver-on-blue-8056597767927-800x800.jpg', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Metal & Acetate',
+            frameWeight: '30g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Good',
+            style: 'Retro',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '202', name: 'Ray-Ban Round Metal', brand: 'Ray-Ban', price: 172.00, image: 'https://images.ray-ban.com/is/image/RayBan/8053672405163_0001.png?impolicy=SEO_1x1', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Metal Alloy',
+            frameWeight: '28g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Good',
+            style: 'Vintage',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '203', name: 'Ray-Ban Erika', brand: 'Ray-Ban', price: 158.00, image: 'https://www.surfstationstore.com/cdn/shop/products/bc348f74e3b15f0d11f3150891a46732_c79ab16f-eb1f-42f7-b6a5-f6329b8043b3_5000x.jpg?v=1722635634', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Nylon',
+            frameWeight: '22g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Very Good',
+            style: 'Round',
+            warranty: '2 years',
+            value: 'Very Good'
+          }
+        },
+        { id: '204', name: 'Ray-Ban Hexagonal', brand: 'Ray-Ban', price: 168.00, image: 'https://www.alensa.com/imagesCdn/35834/55100-800x600.jpg', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '32g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Modern',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '205', name: 'Ray-Ban Jackie Ohh', brand: 'Ray-Ban', price: 175.00, image: 'https://images.ray-ban.com/is/image/RayBan/8053672789782_shad_qt.png?impolicy=SEO_1x1', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '34g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Oversized',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '206', name: 'Ray-Ban Aviator Large Metal', brand: 'Ray-Ban', price: 182.00, image: 'https://www.lifestyle-collection.com.pk/wp-content/uploads/2020/10/RB3025-001-58-58-1.jpg', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Metal Alloy',
+            frameWeight: '30g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Good',
+            style: 'Aviator',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '207', name: 'Oakley Sutro', brand: 'Oakley', price: 198.00, image: 'https://assets2.oakley.com/cdn-record-files-pi/9a2bb6b6-a71a-41f7-acd1-adcd00a383d1/4f38faee-6a08-4240-af63-adcd00bc056d/0OO9465__946501__P21__shad__qt.png', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses',
+          features: {
+            frameMaterial: 'O-Matter',
+            frameWeight: '32g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Plutonite',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Excellent',
+            style: 'Sport',
+            warranty: 'Lifetime',
+            value: 'Very Good'
+          }
+        },
+        { id: '208', name: 'Oakley Radar EV', brand: 'Oakley', price: 225.00, image: 'https://racycles.com/cdn/shop/files/43300.jpg?v=1759250460&width=1500', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses',
+          features: {
+            frameMaterial: 'O-Matter',
+            frameWeight: '26g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Plutonite',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Excellent',
+            style: 'Sport',
+            warranty: 'Lifetime',
+            value: 'Excellent'
+          }
+        },
+        { id: '209', name: 'Oakley Flak 2.0', brand: 'Oakley', price: 195.00, image: 'https://www.surfstationstore.com/cdn/shop/files/polishblk_5000x.jpg?v=1743129269', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses',
+          features: {
+            frameMaterial: 'O-Matter',
+            frameWeight: '24g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Plutonite',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Excellent',
+            style: 'Sport',
+            warranty: 'Lifetime',
+            value: 'Very Good'
+          }
+        },
+        { id: '210', name: 'Oakley Jawbreaker', brand: 'Oakley', price: 235.00, image: 'https://casablancapolo.com/cdn/shop/products/oakley-jawbraker-prizm-road-02.jpg?v=1677872618', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses',
+          features: {
+            frameMaterial: 'O-Matter',
+            frameWeight: '34g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Plutonite',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Excellent',
+            style: 'Sport',
+            warranty: 'Lifetime',
+            value: 'Excellent'
+          }
+        },
+        { id: '211', name: 'Oakley Half Jacket 2.0', brand: 'Oakley', price: 185.00, image: 'https://www.alensa.com/imagesCdn/36559/55945-800x600.jpg', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses',
+          features: {
+            frameMaterial: 'O-Matter',
+            frameWeight: '28g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Plutonite',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Excellent',
+            style: 'Sport',
+            warranty: 'Lifetime',
+            value: 'Very Good'
+          }
+        },
+        { id: '212', name: 'Oakley M Frame', brand: 'Oakley', price: 210.00, image: 'https://assets.cat5.com/images/catalog/products/3/6/3/5/4/0-650-oakley-si-ballistic-m-frame-alpha-matte-black-gray.jpg?v=79939', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses',
+          features: {
+            frameMaterial: 'O-Matter',
+            frameWeight: '30g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Plutonite',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Excellent',
+            style: 'Sport',
+            warranty: 'Lifetime',
+            value: 'Very Good'
+          }
+        },
+        { id: '213', name: 'Prada Linea Rossa', brand: 'Prada', price: 425.00, image: 'https://slimages.macysassets.com/is/image/MCY/products/5/optimized/20306145_fpx.tif', category: 'frames', page: 'brands.html#prada', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Metal',
+            frameWeight: '32g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Sport Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '214', name: 'Prada Symbole', brand: 'Prada', price: 365.00, image: 'https://slimages.macysassets.com/is/image/MCY/products/9/optimized/22578529_fpx.tif', category: 'frames', page: 'brands.html#prada', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '36g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '215', name: 'Prada Cat Eye', brand: 'Prada', price: 385.00, image: 'https://cdn-images.farfetch-contents.com/21/23/42/52/21234252_51204560_600.jpg', category: 'frames', page: 'brands.html#prada', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '34g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Fashion',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '216', name: 'Prada Minimal', brand: 'Prada', price: 345.00, image: 'https://luxuryretail.co.uk/wp-content/uploads/2014/04/Luxuryretail_Prada-Minimal-Baroque-Sunglasses-white.jpg', category: 'frames', page: 'brands.html#prada', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Metal',
+            frameWeight: '28g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Very Good',
+            durability: 'Good',
+            style: 'Minimalist',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '217', name: 'Prada Aviator', brand: 'Prada', price: 410.00, image: 'https://cdn.saksfifthavenue.com/is/image/saks/0400020858728?wid=900', category: 'frames', page: 'brands.html#prada', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Metal Alloy',
+            frameWeight: '30g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Excellent',
+            durability: 'Good',
+            style: 'Aviator',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '218', name: 'Prada Rectangle', brand: 'Prada', price: 375.00, image: 'https://cdn.saksfifthavenue.com/is/image/saks/0400019956846_BLACK?wid=600&hei=800&qlt=90&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0', category: 'frames', page: 'brands.html#prada', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '32g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Rectangle',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '219', name: 'Gucci GG0397S', brand: 'Gucci', price: 420.00, image: 'https://webassets.ashford.com/images/web/gucci_sunglasses/GG0397S-005_FXA.jpg', category: 'frames', page: 'brands.html#gucci', type: 'sunglasses',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '34g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Glass',
+            uvProtection: '100% UV400',
+            blueLight: 'No',
+            polarization: 'Yes',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '220', name: 'Gucci GG0397O', brand: 'Gucci', price: 395.00, image: 'https://media.misterspex.com/t_pl-tile/dpr_1/f_auto/v1/productimages/7935703/7935703_a', category: 'frames', page: 'brands.html#gucci', type: 'prescription',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '32g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '221', name: 'Gucci GG0396O', brand: 'Gucci', price: 410.00, image: 'https://parislunetier.com/cdn/shop/products/gucci-gg0396o-001-915598_1100x.jpg?v=1700093655', category: 'frames', page: 'brands.html#gucci', type: 'prescription',
+          features: {
+            frameMaterial: 'Acetate & Metal',
+            frameWeight: '30g',
+            frameType: 'Full Rim',
+            hingeType: 'Spring Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Very Good',
+            durability: 'Very Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Good'
+          }
+        },
+        { id: '222', name: 'Gucci GG0395O', brand: 'Gucci', price: 435.00, image: 'https://eye4moda.com/wp-content/uploads/2021/07/Gucci_GG0395_S_001_Gold_Gray_889652174044.jpg', category: 'frames', page: 'brands.html#gucci', type: 'prescription',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '34g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '223', name: 'Gucci GG0394O', brand: 'Gucci', price: 395.00, image: 'https://images-na.ssl-images-amazon.com/images/I/61tAHwTgNtL._AC_UL600_SR600,600_.jpg', category: 'frames', page: 'brands.html#gucci', type: 'prescription',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '32g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '224', name: 'Gucci GG0393O', brand: 'Gucci', price: 425.00, image: 'https://www.eyespecs.com/gallery/554277924/1/lg/gucci-mens-eyeglasses-gg0392o-gg-0392-o-full-rim-optical-frame-1-lg.jpg', category: 'frames', page: 'brands.html#gucci', type: 'prescription',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '36g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        },
+        { id: '225', name: 'Gucci GG0392O', brand: 'Gucci', price: 445.00, image: 'https://cdn1.visiofactory.com/87974-large/gucci-gg0392o-002-51-19-gold-medium.jpg', category: 'frames', page: 'brands.html#gucci', type: 'prescription',
+          features: {
+            frameMaterial: 'Acetate',
+            frameWeight: '38g',
+            frameType: 'Full Rim',
+            hingeType: 'Standard Hinge',
+            lensMaterial: 'Polycarbonate',
+            uvProtection: '100% UV400',
+            blueLight: 'Yes',
+            polarization: 'No',
+            comfort: 'Good',
+            durability: 'Good',
+            style: 'Luxury',
+            warranty: '2 years',
+            value: 'Average'
+          }
+        }
+    ];
+
+    // Mobile Menu Functionality
+    const mobileMenuButton = document.getElementById('mobileMenuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMobileMenu = document.getElementById('closeMobileMenu');
+    const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+    
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.add('open');
+    });
+    
+    closeMobileMenu.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+    });
+    
+    mobileMenuBackdrop.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+    });
+    
+    // Cart Functionality
+    const cartButton = document.getElementById('cartButton');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const closeCart = document.getElementById('closeCart');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const cartCount = document.querySelector('.cart-count');
+    
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    
+    cartButton.addEventListener('click', () => {
+        cartSidebar.classList.add('open');
+    });
+    
+    closeCart.addEventListener('click', () => {
+        cartSidebar.classList.remove('open');
+    });
+    
+    // Update cart display
+    function updateCartDisplay() {
+        cartItems.innerHTML = '';
+        
+        if (cart.length === 0) {
+            cartItems.innerHTML = `
+                <div class="empty-cart">
+                    <i class="ri-shopping-cart-line"></i>
+                    <p>Your cart is empty</p>
+                </div>
+            `;
+            cartTotal.textContent = '$0.00';
+            cartCount.textContent = '0';
+        } else {
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-title">${item.name}</h4>
+                        <p class="cart-item-brand">${item.brand}</p>
+                        <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+                        <div class="cart-item-actions">
+                            <button class="quantity-btn decrease" data-index="${index}">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase" data-index="${index}">+</button>
+                            <button class="remove-item" data-index="${index}">
+                                <i class="ri-delete-bin-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.decrease').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.dataset.index;
+                    if (cart[index].quantity > 1) {
+                        cart[index].quantity--;
+                    } else {
+                        cart.splice(index, 1);
+                    }
+                    saveCart();
+                    updateCartDisplay();
+                });
+            });
+            
+            document.querySelectorAll('.increase').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.dataset.index;
+                    cart[index].quantity++;
+                    saveCart();
+                    updateCartDisplay();
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.closest('.remove-item').dataset.index;
+                    cart.splice(index, 1);
+                    saveCart();
+                    updateCartDisplay();
+                });
+            });
+        }
+    }
+    
+    // Save cart to localStorage
+    function saveCart() {
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }
+    
+    // Add to cart functionality
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', (e) => {
+            const product = {
+                id: e.target.dataset.id,
+                name: e.target.dataset.name,
+                brand: e.target.dataset.brand,
+                price: parseFloat(e.target.dataset.price),
+                image: e.target.dataset.image,
+                quantity: 1
+            };
+            
+            // Check if product already in cart
+            const existingItem = cart.find(item => item.id === product.id);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push(product);
+            }
+            
+            saveCart();
+            updateCartDisplay();
+            
+            // Show confirmation
+            const originalText = e.target.textContent;
+            e.target.textContent = 'Added!';
+            e.target.style.background = '#10b981';
+            
+            setTimeout(() => {
+                e.target.textContent = originalText;
+                e.target.style.background = '';
+            }, 1500);
+        });
+    });
+    
+    // Checkout functionality - UPDATED TO CHECK USER LOGIN
+    checkoutBtn.addEventListener('click', () => {
+        if (cart.length === 0) {
+            alert('Your cart is empty!');
+            return;
+        }
+        
+        // Check if user is logged in
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        
+        if (currentUser) {
+            // User is logged in, redirect to checkout
+            window.location.href = 'checkout.html';
+        } else {
+            // User is not logged in, redirect to login with return URL
+            localStorage.setItem('returnUrl', 'checkout.html');
+            window.location.href = 'login.html';
+        }
+    });
+    
+    // Product Comparison Functionality
+    const clearComparisonBtn = document.getElementById('clearComparison');
+    const compareNotification = document.getElementById('compareNotification');
+    const notificationMessage = document.getElementById('notificationMessage');
+    const productsSelectionGrid = document.getElementById('productsSelectionGrid');
+    
+    let comparedProducts = JSON.parse(localStorage.getItem('comparedProducts')) || [];
+    
+    // Show notification
+    function showNotification(message) {
+        notificationMessage.textContent = message;
+        compareNotification.classList.add('show');
+        
+        setTimeout(() => {
+            compareNotification.classList.remove('show');
+        }, 3000);
+    }
+    
+    // Generate star rating HTML
+    function generateStarRating(rating) {
+        const numRating = parseFloat(rating);
+        let stars = '';
+        
+        for (let i = 1; i <= 5; i++) {
+            if (i <= Math.floor(numRating)) {
+                stars += '<i class="ri-star-fill"></i>';
+            } else if (i === Math.ceil(numRating) && !Number.isInteger(numRating)) {
+                stars += '<i class="ri-star-half-fill"></i>';
+            } else {
+                stars += '<i class="ri-star-line"></i>';
+            }
+        }
+        
+        return stars;
+    }
+    
+    // Initialize comparison display
+    function updateComparisonDisplay() {
+        // Reset all product columns to empty
+        for (let i = 1; i <= 4; i++) {
+            const productColumn = document.getElementById(`product${i}`);
+            productColumn.innerHTML = `
+                <div class="empty-column" data-slot="${i}">
+                    <i class="ri-add-line"></i>
+                    <p>Add Product</p>
+                </div>
+            `;
+            
+            // Add click event to empty columns
+            productColumn.querySelector('.empty-column').addEventListener('click', () => {
+                openProductSelection(i);
+            });
+            
+            // Reset all feature values
+            const features = ['frame-material', 'frame-weight', 'frame-type', 'hinge-type', 
+                             'lens-material', 'uv-protection', 'blue-light', 'polarization',
+                             'comfort', 'durability', 'style', 'price', 'warranty', 'value'];
+            
+            features.forEach(feature => {
+                document.getElementById(`p${i}-${feature}`).textContent = '-';
+            });
+        }
+        
+        // Add compared products
+        comparedProducts.forEach((productId, index) => {
+            const position = index + 1;
+            const product = allProducts.find(p => p.id === productId);
+            
+            if (product) {
+                const productColumn = document.getElementById(`product${position}`);
+                productColumn.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <h4 class="product-name">${product.name}</h4>
+                    <p class="product-brand">${product.brand}</p>
+                    <p class="product-price">$${product.price.toFixed(2)}</p>
+                    <div class="product-rating">
+                        ${generateStarRating(4.5)}
+                    </div>
+                    <button class="remove-product" data-id="${productId}">Remove</button>
+                `;
+                
+                // Update feature values
+                for (const [key, value] of Object.entries(product.features)) {
+                    const featureId = key.replace(/([A-Z])/g, '-$1').toLowerCase();
+                    document.getElementById(`p${position}-${featureId}`).textContent = value;
+                }
+                
+                // Add remove event listener
+                productColumn.querySelector('.remove-product').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeFromComparison(productId);
+                });
+            }
+        });
+        
+        // Update product selection grid
+        updateProductSelectionGrid();
+    }
+    
+    // Update product selection grid
+    function updateProductSelectionGrid() {
+        productsSelectionGrid.innerHTML = '';
+        
+        // Filter out already compared products
+        const availableProducts = allProducts.filter(product => 
+            !comparedProducts.includes(product.id)
+        );
+        
+        // Show up to 8 products for selection
+        availableProducts.slice(0, 8).forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card-select';
+            productCard.setAttribute('data-id', product.id);
+            productCard.innerHTML = `
+                <div class="product-image-select">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <h4 class="product-name-select">${product.name}</h4>
+                <p class="product-brand-select">${product.brand}</p>
+                <p class="product-price-select">$${product.price.toFixed(2)}</p>
+                <div class="product-rating-select">
+                    ${generateStarRating(4.5)}
+                </div>
+                <button class="select-product-btn" data-id="${product.id}">Add to Comparison</button>
+            `;
+            
+            productsSelectionGrid.appendChild(productCard);
+            
+            // Add event listener to select button
+            productCard.querySelector('.select-product-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                addToComparison(product.id);
+            });
+        });
+        
+        // If no products available, show message
+        if (availableProducts.length === 0) {
+            productsSelectionGrid.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                    <i class="ri-checkbox-multiple-line" style="font-size: 3rem; color: var(--gray-400); margin-bottom: 16px;"></i>
+                    <h3 style="color: var(--gray-600); margin-bottom: 8px;">All Available Products Added</h3>
+                    <p style="color: var(--gray-500);">You've added all available products to comparison. Remove some to add others.</p>
+                </div>
+            `;
+        }
+    }
+    
+    // Open product selection modal (simplified version)
+    function openProductSelection(slot) {
+        // In a real implementation, this would open a modal with product selection
+        // For now, we'll just show a message
+        showNotification(`Click on a product in the selection below to add it to slot ${slot}`);
+    }
+    
+    // Add product to comparison
+    function addToComparison(productId) {
+        if (comparedProducts.length >= 4) {
+            showNotification('Maximum of 4 products can be compared. Remove one to add another.');
+            return;
+        }
+        
+        if (!comparedProducts.includes(productId)) {
+            comparedProducts.push(productId);
+            saveComparison();
+            updateComparisonDisplay();
+            
+            const product = allProducts.find(p => p.id === productId);
+            if (product) {
+                showNotification(`${product.name} added to comparison`);
+            }
+        }
+    }
+    
+    // Remove product from comparison
+    function removeFromComparison(productId) {
+        comparedProducts = comparedProducts.filter(id => id !== productId);
+        saveComparison();
+        updateComparisonDisplay();
+        
+        const product = allProducts.find(p => p.id === productId);
+        if (product) {
+            showNotification(`${product.name} removed from comparison`);
+        }
+    }
+    
+    // Clear all comparisons
+    function clearComparison() {
+        comparedProducts = [];
+        saveComparison();
+        updateComparisonDisplay();
+        showNotification('All products removed from comparison');
+    }
+    
+    // Save comparison to localStorage
+    function saveComparison() {
+        localStorage.setItem('comparedProducts', JSON.stringify(comparedProducts));
+    }
+    
+    // Event listeners
+    clearComparisonBtn.addEventListener('click', clearComparison);
+    
+    // Back to Top Button
+    const backToTopBtn = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    });
+    
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    // Initialize displays
+    updateComparisonDisplay();
+    updateCartDisplay();
+
+    // User Authentication State Management
+function updateUserInterface() {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const userDropdown = document.getElementById('userDropdown');
+    const mobileAuthSection = document.getElementById('mobileAuthSection');
+    
+    // Desktop dropdown
+    if (currentUser) {
+        // User is logged in
+        userDropdown.innerHTML = `
+            <button class="user-dropdown-btn">
+                <div class="user-icon">
+                    <i class="ri-user-line"></i>
+                </div>
+                <span class="user-name">${currentUser.firstName}</span>
+            </button>
+            <div class="user-dropdown-content">
+                <a href="profile.html" class="dropdown-item">
+                    <i class="ri-user-line"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="profile.html#orders" class="dropdown-item">
+                    <i class="ri-shopping-bag-line"></i>
+                    <span>My Orders</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item" id="logoutBtn">
+                    <i class="ri-logout-box-r-line"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        `;
+        
+        // Add logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+    } else {
+        // User is not logged in
+        userDropdown.innerHTML = `
+            <button class="user-dropdown-btn">
+                <div class="user-icon">
+                    <i class="ri-user-line"></i>
+                </div>
+                <span class="user-name">Account</span>
+            </button>
+            <div class="user-dropdown-content">
+                <a href="login.html" class="dropdown-item">
+                    <i class="ri-login-box-line"></i>
+                    <span>Login</span>
+                </a>
+                <a href="signup.html" class="dropdown-item">
+                    <i class="ri-user-add-line"></i>
+                    <span>Sign Up</span>
+                </a>
+            </div>
+        `;
+    }
+    
+    // Mobile auth section
+    if (currentUser) {
+        // User is logged in (mobile)
+        mobileAuthSection.innerHTML = `
+            <div class="mobile-user-info">
+                <div class="mobile-user-icon">
+                    <i class="ri-user-line"></i>
+                </div>
+                <div>
+                    <div class="mobile-user-name">${currentUser.firstName} ${currentUser.lastName}</div>
+                    <div class="mobile-user-email">${currentUser.email}</div>
+                </div>
+            </div>
+            <div class="mobile-auth-buttons">
+                <a href="profile.html" class="btn btn-outline">My Profile</a>
+                <a href="orders.html" class="btn btn-outline">My Orders</a>
+                <button class="btn btn-primary" id="mobileLogoutBtn">Logout</button>
+            </div>
+        `;
+        
+        // Add logout functionality for mobile
+        document.getElementById('mobileLogoutBtn').addEventListener('click', logout);
+    } else {
+        // User is not logged in (mobile)
+        mobileAuthSection.innerHTML = `
+            <div class="mobile-auth-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        `;
+    }
+}
+
+// Logout function
+function logout() {
+    localStorage.removeItem('currentUser');
+    updateUserInterface();
+    // Close mobile menu if open
+    mobileMenu.classList.remove('open');
+}
+
+// Initialize user interface
+document.addEventListener('DOMContentLoaded', () => {
+    updateUserInterface();
+});
+</script>
+</body>
+</html>

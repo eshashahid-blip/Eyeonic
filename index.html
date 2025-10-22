@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ===== META TAGS ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyeonic | Home</title>
+    <link rel="icon" type="png" sizes="48x48" href="Eyeonic.png">
+    
+    <!-- ===== GOOGLE FONTS ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ===== ICONS LIBRARY ===== -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --primary: #3b82f6;
+            --secondary: #6366f1;
+            --dark-900: #0f172a;
+            --dark-800: #1e293b;
+            --dark-700: #334155;
+            --dark-600: #475569;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+            --black: #000000;
+        }
+        
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== BUTTON STYLES ===== */
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.875rem;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--gray-300);
+            background-color: transparent;
+            color: var(--gray-700);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* ===== HEADER STYLES ===== */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); 
+            border-bottom: 1px solid var(--gray-100);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 100px;
+        }
+        
+        nav {
+            display: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        /* ===== SEARCH COMPONENT STYLES ===== */
+        .search-container {
+            position: relative;
+            display: none;
+        }
+        
+        .search-input {
+            width: 190px;
+            padding: 8px 16px 8px 40px;
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            font-size: 0.875rem;
+            background-color: var(--white);
+            color: var(--gray-800);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            font-size: 0.875rem;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .search-result-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--gray-100);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .search-result-item:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .search-result-image {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .search-result-info {
+            flex: 1;
+        }
+        
+        .search-result-name {
+            font-weight: 500;
+            color: var(--gray-900);
+            margin-bottom: 2px;
+        }
+        
+        .search-result-brand {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+        
+        .search-result-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .no-results {
+            padding: 16px;
+            text-align: center;
+            color: var(--gray-500);
+        }
+
+        /* ===== CART ICON STYLES ===== */
+        .cart-icon {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* ===== USER DROPDOWN STYLES ===== */
+        .user-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .user-dropdown-btn:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-700);
+            display: none;
+        }
+        
+        .user-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 8px;
+            z-index: 100;
+            margin-top: 8px;
+        }
+        
+        .user-dropdown:hover .user-dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--gray-200);
+            margin: 8px 0;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* ===== MOBILE MENU STYLES ===== */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .mobile-menu-content {
+            position: relative;
+            background-color: var(--white);
+            width: 320px;
+            max-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .mobile-search {
+            margin-bottom: 24px;
+            padding: 0 24px;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 24px;
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            padding: 8px 0;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .mobile-nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-auth-section {
+            padding: 24px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 24px;
+        }
+        
+        .mobile-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .mobile-user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .mobile-user-name {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+        
+        .mobile-user-email {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .mobile-auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        /* ===== HERO SECTION STYLES ===== */
+        .hero {
+            position: relative;
+            padding: 80px 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero-content {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        
+        .hero-text {
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--gray-200);
+            margin-bottom: 32px;
+            max-width: 32rem;
+        }
+        
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            justify-content: center;
+        }
+        
+        .hero-image {
+            display: none;
+            justify-content: center;
+        }
+        
+        .floating-container {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating-bg {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0.2;
+        }
+        
+        .bg-1 {
+            width: 320px;
+            height: 320px;
+            top: -40px;
+            left: -40px;
+        }
+        
+        .bg-2 {
+            width: 256px;
+            height: 256px;
+            bottom: -40px;
+            right: -40px;
+            opacity: 0.3;
+        }
+        
+        .hero-img {
+            position: relative;
+            z-index: 10;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 100%;
+        }
+        
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 64px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+        }
+        
+        .section-description {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            max-width: 32rem;
+            margin: 0 auto 48px;
+        }
+        
+        /* ===== CARD GRID STYLES ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: var(--gray-100);
+            aspect-ratio: 1/1;
+            margin-bottom: 24px;
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+        
+        .card-text {
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+        
+        .card-action {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        /* ===== BRANDS GRID STYLES ===== */
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            justify-items: center;
+        }
+        
+        .brand-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background-color: var(--white);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            max-width: 200px;
+            text-decoration: none;
+        }
+        
+        .brand-card:hover {
+            text-decoration: none;
+        }
+        
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+        }
+        
+        .brand-icon i {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        
+        .brand-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            text-align: center;
+        }
+        
+        /* ===== PRODUCTS GRID STYLES ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            position: relative;
+            background-color: var(--gray-100);
+            aspect-ratio: 1/1;
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .product-info {
+            padding: 24px;
+        }
+        
+        .product-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        
+        .product-brand {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .price {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            color: #fbbf24;
+        }
+        
+        /* ===== COMPARISON SECTION STYLES ===== */
+        .comparison-section {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .comparison-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 32px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .comparison-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .comparison-placeholder {
+            border: 2px dashed var(--gray-300);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+        
+        .comparison-icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .comparison-icon i {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        
+        .comparison-text {
+            color: var(--gray-600);
+            margin-bottom: 24px;
+        }
+        
+        .info-box {
+            background-color: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        
+        .info-content {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            margin-right: 12px;
+            color: var(--primary);
+        }
+        
+        .info-title {
+            font-weight: 600;
+            color: rgba(30, 58, 138, 1);
+            margin-bottom: 4px;
+        }
+        
+        .info-text {
+            font-size: 0.875rem;
+            color: rgba(30, 58, 138, 0.7);
+        }
+        
+        .comparison-features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        
+        .feature-card {
+            background-color: var(--gray-50);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 4px;
+        }
+        
+        .feature-item i {
+            color: #10b981;
+            margin-right: 8px;
+        }
+        
+        /* ===== FOOTER STYLES ===== */
+        footer {
+            background-color: var(--gray-900);
+            color: var(--white);
+            padding: 48px 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .footer-brand {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        .footer-text {
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-800);
+            border-radius: 8px;
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--gray-700);
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            margin-bottom: 8px;
+        }
+        
+        .footer-link a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link a:hover {
+            color: var(--white);
+        }
+        
+        .footer-contact {
+            color: var(--gray-300);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+        }
+        
+        .footer-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-contact a:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-divider {
+            border-top: 1px solid var(--gray-800);
+            margin-top: 32px;
+            padding-top: 32px;
+            text-align: center;
+            color: var(--gray-400);
+        }
+        
+        /* ===== BACK TO TOP BUTTON STYLES ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== CART SIDEBAR STYLES ===== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cart-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .cart-item-brand {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .cart-item-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--gray-300);
+            background: var(--white);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .quantity {
+            margin: 0 8px;
+            font-weight: 600;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            cursor: pointer;
+            margin-left: auto;
+        }
+        
+        .cart-footer {
+            padding: 24px;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--gray-500);
+        }
+        
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        /* ===== COMPARE BUTTON STYLES ===== */
+        .compare-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1px solid var(--gray-300);
+            background-color: transparent;
+            color: var(--gray-50);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .compare-btn:hover {
+            color: #000;
+            background-color: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+        
+        .compare-btn.added {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .compare-btn.disabled {
+            background-color: var(--gray-100);
+            border-color: var(--gray-300);
+            color: var(--gray-400);
+            cursor: not-allowed;
+        }
+        
+        /* ===== COMPARE NOTIFICATION STYLES ===== */
+        .compare-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            max-width: 400px;
+        }
+        
+        .compare-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .compare-notification i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .notification-message {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .view-comparison {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .view-comparison:hover {
+            text-decoration: underline;
+        }
+        
+        /* ===== MEDIA QUERIES ===== */
+        @media (min-width: 480px) {
+            .brands-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-actions {
+                flex-direction: row;
+            }
+            
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .brands-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .comparison-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 32px;
+            }
+            
+            .search-container {
+                display: block;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .user-name {
+                display: block;
+            }
+            
+            .hero-text {
+                text-align: left;
+            }
+            
+            .hero-actions {
+                justify-content: flex-start;
+            }
+            
+            .hero-image {
+                display: flex;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .card-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+            
+            .hero {
+                padding: 128px 0;
+            }
+            
+            .hero-title {
+                font-size: 3.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER SECTION ===== -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="frames.html" class="nav-link">Frames</a>
+                    <a href="lenses.html" class="nav-link">Lenses</a>
+                    <a href="brands.html" class="nav-link">Brands</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="compare.html" class="nav-link">Compare</a>
+                    <a href="contact.html" class="nav-link">Contact Us</a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="search-container">
+                        <input type="text" placeholder="Find Products" class="search-input" id="searchInput">
+                        <div class="search-icon">
+                            <i class="ri-search-line"></i>
+                        </div>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                    
+                    <button class="cart-icon" id="cartButton">
+                        <i class="ri-shopping-cart-line"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    
+                    <div class="user-dropdown" id="userDropdown"></div>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuButton">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>        
+    </header>
+
+    <!-- ===== MOBILE MENU SECTION ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="backdrop" id="mobileMenuBackdrop"></div>
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                <button class="close-menu-btn" id="closeMobileMenu">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            
+            <div class="mobile-search">
+                <div class="search-container" style="display: block;">
+                    <input type="text" placeholder="Find Products" class="search-input" id="mobileSearchInput" style="width: 100%;">
+                    <div class="search-icon">
+                        <i class="ri-search-line"></i>
+                    </div>
+                    <div class="search-results" id="mobileSearchResults"></div>
+                </div>
+            </div>
+            
+            <nav class="mobile-nav">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="frames.html" class="mobile-nav-link">Frames</a>
+                <a href="lenses.html" class="mobile-nav-link">Lenses</a>
+                <a href="brands.html" class="mobile-nav-link">Brands</a>
+                <a href="compare.html" class="mobile-nav-link">Compare</a>
+                <a href="categories.html" class="mobile-nav-link">Categories</a>
+                <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+            </nav>
+            
+            <div class="mobile-auth-section" id="mobileAuthSection"></div>
+        </div>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" style="background-image: url('https://readdy.ai/api/search-image?query=Premium%20eyeglasses%20and%20sunglasses%20collection%20displayed%20elegantly%20on%20a%20clean%20white%20surface%20with%20soft%20natural%20lighting%2C%20modern%20optical%20store%20interior%20with%20sleek%20glass%20displays%2C%20professional%20photography%20with%20shallow%20depth%20of%20field%2C%20minimalist%20aesthetic%20with%20subtle%20shadows%20and%20reflections%2C%20high-end%20luxury%20eyewear%20brands%20showcase&width=1200&height=400&seq=hero1&orientation=landscape')">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2 class="hero-title">Discover Premium <span class="gradient-text">Eyewear</span> Collection</h2>
+                    <p class="hero-description">Explore our extensive range of frames and lenses from world-renowned brands. Find the perfect eyewear that combines style, comfort, and clarity.</p>
+                    <div class="hero-actions">
+                        <a href="frames.html" class="btn btn-primary">Explore Frames</a>
+                        <a href="lenses.html" class="btn btn-secondary">Shop Lenses</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-container">
+                        <div class="floating-bg bg-1"></div>
+                        <div class="floating-bg bg-2"></div>
+                        <img src="Hero-Eyeonic.png" alt="Premium Eyewear" class="hero-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCT CATEGORIES SECTION ===== -->
+    <section>
+        <div class="container">
+            <h3 class="section-title">Shop by Category</h3>
+            <p class="section-description">Discover our complete range of eyewear solutions designed for every lifestyle and vision need</p>
+            
+            <div class="card-grid">
+                <div class="card card-hover">
+                    <div class="card-image">
+                        <img src="https://readdy.ai/api/search-image?query=Contact%20lenses%20in%20modern%20packaging%20displayed%20on%20clean%20white%20background%2C%20professional%20product%20photography%20with%20soft%20lighting%2C%20medical%20grade%20contact%20lens%20containers%20and%20solutions%2C%20sterile%20and%20hygienic%20presentation%2C%20healthcare%20eyecare%20products%20showcase&width=300&height=300&seq=cat1&orientation=squarish" alt="Contact Lenses" class="card-img image-hover">
+                    </div>
+                    <h4 class="card-title">Contact Lenses</h4>
+                    <p class="card-text">Daily, weekly disposable lenses from trusted brands</p>
+                    <div class="card-action">
+                        <a href="lenses.html" class="btn btn-primary">Shop Now</a>
+                    </div>
+                </div>
+
+                <div class="card card-hover">
+                    <div class="card-image">
+                        <img src="https://readdy.ai/api/search-image?query=Stylish%20sunglasses%20collection%20arranged%20on%20white%20surface%2C%20designer%20sunglasses%20with%20various%20frame%20styles%2C%20UV%20protection%20eyewear%20display%2C%20fashion%20accessories%20photography%20with%20clean%20minimalist%20background%2C%20luxury%20sunglass%20brands%20showcase&width=300&height=300&seq=cat2&orientation=squarish" alt="Sunglasses" class="card-img image-hover">
+                    </div>
+                    <h4 class="card-title">Sunglasses</h4>
+                    <p class="card-text">Premium sunglasses with UV protection and style</p>
+                    <div class="card-action">
+                        <a href="frames.html#sunglasses" class="btn btn-primary">Shop Now</a>
+                    </div>
+                </div>
+
+                <div class="card card-hover">
+                    <div class="card-image">
+                        <img src="https://readdy.ai/api/search-image?query=Prescription%20eyeglasses%20frames%20displayed%20elegantly%2C%20various%20frame%20styles%20including%20metal%20and%20acetate%20frames%2C%20optical%20glasses%20for%20vision%20correction%2C%20professional%20eyewear%20photography%20on%20clean%20white%20background%2C%20modern%20frame%20designs%20showcase&width=300&height=300&seq=cat3&orientation=squarish" alt="Prescription Frames" class="card-img image-hover">
+                    </div>
+                    <h4 class="card-title">Prescription Frames</h4>
+                    <p class="card-text">Stylish frames for your prescription lenses</p>
+                    <div class="card-action">
+                        <a href="frames.html" class="btn btn-primary">Shop Now</a>
+                    </div>
+                </div>
+
+                <div class="card card-hover">
+                    <div class="card-image">
+                        <img src="https://readdy.ai/api/search-image?query=Reading%20glasses%20collection%20for%20presbyopia%2C%20comfortable%20reading%20eyewear%20with%20various%20magnification%20powers%2C%20senior-friendly%20eyeglasses%20design%2C%20ergonomic%20frame%20styles%20for%20reading%2C%20optical%20aids%20photography%20on%20white%20background&width=300&height=300&seq=cat4&orientation=squarish" alt="Reading Glasses" class="card-img image-hover">
+                    </div>
+                    <h4 class="card-title">Reading Glasses</h4>
+                    <p class="card-text">Comfortable reading glasses in various strengths</p>
+                    <div class="card-action">
+                        <a href="frames.html" class="btn btn-primary">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURED BRANDS SECTION ===== -->
+    <section style="background-color: var(--gray-50);">
+        <div class="container">
+            <h3 class="section-title">Featured Brands</h3>
+            <p class="section-description">Discover eyewear from world's most trusted and innovative brands</p>
+            
+            <div class="brands-grid">
+                <a href="brands.html#ray-ban" class="brand-card card-hover">
+                    <div class="brand-content">
+                        <div class="brand-icon">
+                            <i class="ri-glasses-fill"></i>
+                        </div>
+                        <span class="brand-name">Ray-Ban</span>
+                    </div>
+                </a>
+                
+                <a href="brands.html#oakley" class="brand-card card-hover">
+                    <div class="brand-content">
+                        <div class="brand-icon">
+                            <i class="ri-glasses-2-fill"></i>
+                        </div>
+                        <span class="brand-name">Oakley</span>
+                    </div>
+                </a>
+                
+                <a href="brands.html#prada" class="brand-card card-hover">
+                    <div class="brand-content">
+                        <div class="brand-icon">
+                            <i class="ri-glasses-fill"></i>
+                        </div>
+                        <span class="brand-name">Prada</span>
+                    </div>
+                </a>
+                
+                <a href="brands.html#gucci" class="brand-card card-hover">
+                    <div class="brand-content">
+                        <div class="brand-icon">
+                            <i class="ri-glasses-2-fill"></i>
+                        </div>
+                        <span class="brand-name">Gucci</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== POPULAR PRODUCTS SECTION ===== -->
+    <section>
+        <div class="container">
+            <h3 class="section-title">Popular Products</h3>
+            <p class="section-description">Bestselling frames and lenses loved by our customers worldwide</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.ray-ban.com/is/image/RayBan/8056597259811__002.png?impolicy=RB_Product_clone&width=400&bgc=%23f2f2f2" alt="Ray-Ban Aviator" class="card-img">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="1">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="1" data-name="Ray-Ban Aviator Classic" data-brand="Ray-Ban" data-price="154.00" data-image="https://images.ray-ban.com/is/image/RayBan/8056597259811__002.png?impolicy=RB_Product_clone&width=400&bgc=%23f2f2f2">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="1" 
+                                        data-name="Ray-Ban Aviator Classic" 
+                                        data-brand="Ray-Ban" 
+                                        data-price="154.00" 
+                                        data-image="https://images.ray-ban.com/is/image/RayBan/8056597259811__002.png?impolicy=RB_Product_clone&width=400&bgc=%23f2f2f2">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Aviator Classic</h4>
+                        <p class="product-brand">Ray-Ban</p>
+                        <div class="product-price">
+                            <p class="price">$154.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.absolute-snow.co.uk/fullsize/img_C-75136-BLK3_00.jpg" alt="Oakley Holbrook" class="card-img">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="2">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="2" data-name="Oakley Holbrook" data-brand="Oakley" data-price="186.00" data-image="https://cdn.absolute-snow.co.uk/fullsize/img_C-75136-BLK3_00.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="2" 
+                                        data-name="Oakley Holbrook" 
+                                        data-brand="Oakley" 
+                                        data-price="186.00" 
+                                        data-image="https://cdn.absolute-snow.co.uk/fullsize/img_C-75136-BLK3_00.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Oakley Holbrook</h4>
+                        <p class="product-brand">Oakley</p>
+                        <div class="product-price">
+                            <p class="price">$186.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.alensa.com/imagesCdn/41852/63832-800x600.jpg" alt="Prada PR 15WV" class="card-img">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="3">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="3" data-name="Prada PR 15WV" data-brand="Prada" data-price="312.00" data-image="https://www.alensa.com/imagesCdn/41852/63832-800x600.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="3" 
+                                        data-name="Prada PR 15WV" 
+                                        data-brand="Prada" 
+                                        data-price="312.00" 
+                                        data-image="https://www.alensa.com/imagesCdn/41852/63832-800x600.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Prada PR 15WV</h4>
+                        <p class="product-brand">Prada</p>
+                        <div class="product-price">
+                            <p class="price">$312.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.edel-optics.com/eoProductsGlassesSunglasses/640/nobg/Tom-Ford-FT0237-01D.jpg" alt="Tom Ford FT0237" class="card-img">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="4">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="4" data-name="Tom Ford FT0237" data-brand="Tom Ford" data-price="425.00" data-image="https://images.edel-optics.com/eoProductsGlassesSunglasses/640/nobg/Tom-Ford-FT0237-01D.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="4" 
+                                        data-name="Tom Ford FT0237" 
+                                        data-brand="Tom Ford" 
+                                        data-price="425.00" 
+                                        data-image="https://images.edel-optics.com/eoProductsGlassesSunglasses/640/nobg/Tom-Ford-FT0237-01D.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Tom Ford FT0237</h4>
+                        <p class="product-brand">Tom Ford</p>
+                        <div class="product-price">
+                            <p class="price">$425.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 48px;">
+                <a href="frames.html" class="btn btn-primary">View All</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LENSES SECTION ===== -->
+    <section style="background-color: var(--gray-50);">
+        <div class="container">
+            <h3 class="section-title">Premium Lenses</h3>
+            <p class="section-description">Enhance your vision with our high-quality lenses for every need</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://coopervision.com/sites/coopervision.com/files/product-box-images/990x800_biofinitytoric_0.png" alt="Biofinity Toric" class="card-img">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="104">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="104" data-name="Biofinity Toric" data-brand="CooperVision" data-price="89.99" data-image="https://coopervision.com/sites/coopervision.com/files/product-box-images/990x800_biofinitytoric_0.png">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="104" 
+                                        data-name="Biofinity Toric" 
+                                        data-brand="CooperVision" 
+                                        data-price="89.99" 
+                                        data-image="https://coopervision.com/sites/coopervision.com/files/product-box-images/990x800_biofinitytoric_0.png">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Biofinity Toric</h4>
+                        <p class="product-brand">CooperVision</p>
+                        <div class="product-price">
+                            <p class="price">$89.99</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets2.opsm.com/cdn-record-files/contactlenses/8b2664a7-2b25-4aec-bb29-ae9f0102e28d/JJJJACO1DHXS090__shad__qt.png?impolicy=OP_PDP_EXT" alt="Acuvue Oasys" class="card-img">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="113">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="113" data-name="Acuvue Oasys 1-Day" data-brand="Johnson & Johnson" data-price="79.99" data-image="https://assets2.opsm.com/cdn-record-files/contactlenses/8b2664a7-2b25-4aec-bb29-ae9f0102e28d/JJJJACO1DHXS090__shad__qt.png?impolicy=OP_PDP_EXT">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="113" 
+                                        data-name="Acuvue Oasys 1-Day" 
+                                        data-brand="Johnson & Johnson" 
+                                        data-price="79.99" 
+                                        data-image="https://assets2.opsm.com/cdn-record-files/contactlenses/8b2664a7-2b25-4aec-bb29-ae9f0102e28d/JJJJACO1DHXS090__shad__qt.png?impolicy=OP_PDP_EXT">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Acuvue Oasys 1-Day</h4>
+                        <p class="product-brand">Johnson & Johnson</p>
+                        <div class="product-price">
+                            <p class="price">$79.99</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.myalcon.com/sites/g/files/rbvwei2521/files/2024-03/image-container.png" alt="Air Optix Colors" class="card-img">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="114">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="114" data-name="Air Optix Colors" data-brand="Alcon" data-price="69.99" data-image="https://www.myalcon.com/sites/g/files/rbvwei2521/files/2024-03/image-container.png">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="114" 
+                                        data-name="Air Optix Colors" 
+                                        data-brand="Alcon" 
+                                        data-price="69.99" 
+                                        data-image="https://www.myalcon.com/sites/g/files/rbvwei2521/files/2024-03/image-container.png">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Air Optix Colors</h4>
+                        <p class="product-brand">Alcon</p>
+                        <div class="product-price">
+                            <p class="price">$69.99</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.opticontacts.com/cart/images/items/DACP_90pk_1000x667.jpg" alt="Dailies AquaComfort Plus" class="card-img">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="103">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="103" data-name="Dailies AquaComfort Plus" data-brand="Alcon" data-price="59.99" data-image="https://www.opticontacts.com/cart/images/items/DACP_90pk_1000x667.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="103" 
+                                        data-name="Dailies AquaComfort Plus" 
+                                        data-brand="Alcon" 
+                                        data-price="59.99" 
+                                        data-image="https://www.opticontacts.com/cart/images/items/DACP_90pk_1000x667.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Dailies AquaComfort Plus</h4>
+                        <p class="product-brand">Alcon</p>
+                        <div class="product-price">
+                            <p class="price">$59.99</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 48px;">
+                <a href="lenses.html" class="btn btn-primary">View All Lenses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCT COMPARISON SECTION ===== -->
+    <section style="background-color: var(--gray-50);">
+        <div class="container">
+            <div class="comparison-section">
+                <div class="comparison-card card-hover">
+                    <h3 class="comparison-title">Compare Products</h3>
+                    <div class="comparison-content">
+                        <div class="comparison-placeholder">
+                            <div class="comparison-icon">
+                                <i class="ri-scales-3-line"></i>
+                            </div>
+                            <p class="comparison-text">You can compare products their features, specifications, and prices side by side just click the button below.</p>
+                            <a href="compare.html" class="btn btn-primary">Start Comparing</a>
+                        </div>
+                        
+                        <div class="info-box" style="margin-top: 24px;">
+                            <div class="info-content">
+                                <div class="info-icon">
+                                    <i class="ri-information-line"></i>
+                                </div>
+                                <div>
+                                    <h4 class="info-title">Compare Features</h4>
+                                    <p class="info-text">Compare up to 4 products based on frame material, lens technology, UV protection, warranty, and more.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comparison-features" style="margin-top: 24px;">
+                            <div class="feature-card">
+                                <h4 class="feature-title">Frame Comparison</h4>
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <i class="ri-check-line"></i>
+                                        <span>Frame Material</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <i class="ri-check-line"></i>
+                                        <span>Frame Weight</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <i class="ri-check-line"></i>
+                                        <span>Hinge Type</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <i class="ri-check-line"></i>
+                                        <span>Nose Pad Material</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <h4 class="feature-title">Lens Comparison</h4>
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <i class="ri-check-line"></i>
+                                        <span>Lens Material</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <i class="ri-check-line"></i>
+                                        <span>UV Protection</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <i class="ri-check-line"></i>
+                                        <span>Blue Light Filter</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <i class="ri-check-line"></i>
+                                        <span>Polarization</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER SECTION ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-brand">Eyeonic</h4>
+                    <p class="footer-text">Your trusted partner for premium eyewear solutions. Discover the perfect blend of style, comfort, and clarity.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="social-link" target="_blank" >
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="https://x.com/i/flow/login?lang=en" class="social-link" target="_blank" >
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                        <a href="https://www.instagram.com/accounts/login/?hl=en" class="social-link" target="_blank" >
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="index.html">Home</a></li>
+                        <li class="footer-link"><a href="frames.html">Frames</a></li>
+                        <li class="footer-link"><a href="lenses.html">Lenses</a></li>
+                        <li class="footer-link"><a href="brands.html">Brands</a></li>
+                        <li class="footer-link"><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Customer Service</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="services.html#size-guide">Size Guide</a></li>
+                        <li class="footer-link"><a href="services.html#returns-policy">Returns Policy</a></li>
+                        <li class="footer-link"><a href="services.html#shipping-info">Shipping Info</a></li>
+                        <li class="footer-link"><a href="services.html#faq">FAQ</a></li>
+                        <li class="footer-link"><a href="track-order.html">Track Order</a></li>
+                        <li class="footer-link"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-contact">
+                        <p>Shop # 25,<br>Hydari Market North Nazimabad,<br>Karachi, Pakistan</p>
+                        <p>Phone: +92 304-2847550</p>
+                        <a href="mailto:info@eyeonic.com">info@eyeonic.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider">
+                <p>&copy; 2025 Eyeonic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== CART SIDEBAR ===== -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Your Cart</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="ri-shopping-cart-line"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- ===== BACK TO TOP BUTTON ===== -->
+    <button class="back-to-top" id="backToTop">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <script>
+        // ===== PRODUCT DATABASE =====
+        const allProducts = [
+            // Frames from frames.html
+            { id: '1', name: 'Ray-Ban Aviator Classic', brand: 'Ray-Ban', price: 154.00, image: 'https://images.ray-ban.com/is/image/RayBan/8056597259811__002.png?impolicy=RB_Product_clone&width=400&bgc=%23f2f2f2', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '2', name: 'Oakley Holbrook', brand: 'Oakley', price: 186.00, image: 'https://cdn.absolute-snow.co.uk/fullsize/img_C-75136-BLK3_00.jpg', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '3', name: 'Prada PR 15WV', brand: 'Prada', price: 312.00, image: 'https://www.alensa.com/imagesCdn/41852/63832-800x600.jpg', category: 'frames', page: 'frames.html', type: 'prescription' },
+            { id: '4', name: 'Tom Ford FT0237', brand: 'Tom Ford', price: 425.00, image: 'https://images.edel-optics.com/eoProductsGlassesSunglasses/640/nobg/Tom-Ford-FT0237-01D.jpg', category: 'frames', page: 'frames.html', type: 'prescription' },
+            { id: '5', name: 'Gucci GG0398O', brand: 'Gucci', price: 380.00, image: 'https://www.eyespecs.com/gallery-option/554277924/1/gucci-mens-eyeglasses-gg0398o-gg-0398-o-rimless-optical-frame-gold-green-red-002-lens-58-bridge-15-temple-150mm-889652173801-1.jpg', category: 'frames', page: 'frames.html', type: 'prescription' },
+            { id: '6', name: 'Versace VE4385', brand: 'Versace', price: 350.00, image: 'https://dbiyorq10n2b9.cloudfront.net/product-images/CSUNVER0250/JF57ab5kg7LHFBvcvBfSgKtXZYE4LpCOROZjiBK2_1757426256_1757433642.webp', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '7', name: 'Warby Parker Haskell', brand: 'Warby Parker', price: 145.00, image: 'https://i.ebayimg.com/images/g/FdIAAOSwIoplP9gN/s-l400.jpg', category: 'frames', page: 'frames.html', type: 'prescription' },
+            { id: '8', name: 'Maui Jim Peahi', brand: 'Maui Jim', price: 269.00, image: 'https://s3.us-east-2.amazonaws.com/merchawards/images/thumbs/1045303_maui-jim-peahi-polarized-sunglasses-bluematte-black_550.jpeg', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '9', name: 'Ray-Ban Wayfarer', brand: 'Ray-Ban', price: 189.00, image: 'https://eyeshades.pk/cdn/shop/files/RB2132601-32_2.jpg?v=1712112385', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '10', name: 'Oakley Frogskins', brand: 'Oakley', price: 219.00, image: 'https://assets2.oakley.com/cdn-record-files-pi/a2cd5af8-984e-4086-9a13-b01a009b62bf/52e1fc2e-8735-44fe-be2c-b01a00b0db7b/0OO9289__928901__P21__shad__qt.png?impolicy=OO_ratio&width=3000', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '11', name: 'Prada PR 19WS', brand: 'Prada', price: 395.00, image: 'https://img.edel-optics.co.uk/eoProductsGlassesSunglasses/640/nobg/Prada-PR-19WS-1AB5S0.jpg', category: 'frames', page: 'frames.html', type: 'prescription' },
+            { id: '12', name: 'Gucci GG0398O', brand: 'Gucci', price: 420.00, image: 'https://webassets.ashford.com/images/web/gucci_sunglasses/GG0397S-005_FXA.jpg', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            
+            // Additional sunglasses from frames.html
+            { id: '13', name: 'Ray-Ban Aviator Sunglasses', brand: 'Ray-Ban', price: 162.00, image: 'https://dreamspakistan.com/cdn/shop/files/73099_1.webp?v=1749826380', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '14', name: 'Oakley Holbrook Mix Sunglasses', brand: 'Oakley', price: 195.00, image: 'https://eyesports.com.au/cdn/shop/products/Holbrook-Mix-Polished-Black.jpg?v=1625027085&width=1000', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '15', name: 'Prada Linea Rossa Sunglasses', brand: 'Prada', price: 345.00, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-Qb1BjTHIxwFCxQ-gEduqWNDEYUnfgaRbaw&s', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '16', name: 'Gucci GG1397S Sunglasses', brand: 'Gucci', price: 420.00, image: 'https://woweye.in/cdn/shop/files/0_1_e1864539-0893-417d-aebf-4d02826f90be_1200x.png?v=1749902473', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '17', name: 'Versace Medusa Sun Sunglasses', brand: 'Versace', price: 375.00, image: 'https://mrmoney.co.nz/cdn/shop/files/Untitleddesign-9.png?v=1759450244', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '18', name: 'Tom Ford FT0613 Sunglasses', brand: 'Tom Ford', price: 495.00, image: 'https://images.brownthomas.com/bta/2000076565_01.jpg?$pdp_zoom$', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '19', name: 'Maui Jim Ho\'okipa Sunglasses', brand: 'Maui Jim', price: 289.00, image: 'https://assets.basspro.com/image/upload/f_auto/dpr_2.0/t_Prod_PLPThumb/c_scale,w_220/v1/ProductImages/850/smokegreybluehawaiimirror_60754_main?_a=DAJHqpDaZAAB', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            { id: '20', name: 'Warby Parker Desmond Sunglasses', brand: 'Warby Parker', price: 165.00, image: 'https://www.hollywoodreporter.com/wp-content/uploads/2021/07/warby-parker-entireworld-hatcher-green-EMBED-2021.jpg?w=1024', category: 'frames', page: 'frames.html', type: 'sunglasses' },
+            
+            // Lenses from lenses.html
+            { id: '101', name: 'Acuvue Oasys with Hydraclear Plus', brand: 'Acuvue', price: 89.99, image: 'Images/Acuvue Oasys with Hydraclear Plus.jpg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '102', name: 'Air Optix Aqua Multifocal', brand: 'Air Optix', price: 79.99, image: 'Images/Air Optix Aqua Multifocal.jpeg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '103', name: 'Dailies AquaComfort Plus', brand: 'Dailies', price: 59.99, image: 'Images/Dailies AquaComfort Plus.jpg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '104', name: 'Biofinity Toric', brand: 'Biofinity', price: 99.99, image: 'Images/Biofinity Toric.png', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '105', name: 'Bausch & Lomb Ultra', brand: 'Bausch & Lomb', price: 69.99, image: 'Images/Bausch & Lomb Ultra.jpg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '106', name: 'Acuvue Vita for Astigmatism', brand: 'Acuvue', price: 109.99, image: 'Images/Acuvue Vita for Astigmatism.png', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '107', name: 'Opti-Free Puremoist Solution', brand: 'Opti-Free', price: 14.99, image: 'Images/Opti-Free Puremoist Solution.jpeg', category: 'lenses', page: 'lenses.html', type: 'solutions' },
+            { id: '108', name: 'FreshLook Colorblends', brand: 'FreshLook', price: 49.99, image: 'Images/FreshLook Colorblends.jpg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '109', name: 'MyDay Daily Disposable', brand: 'CooperVision', price: 74.99, image: 'Images/MyDay Daily Disposable.png', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '110', name: 'Acuvue Oasys for Astigmatism', brand: 'Acuvue', price: 119.99, image: 'Images/Acuvue Oasys for Astigmatism.jpeg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '111', name: 'Bausch & Lomb Ultra Multifocal', brand: 'Bausch & Lomb', price: 129.99, image: 'Images/Bausch & Lomb Ultra Multifocal.jpeg', category: 'lenses', page: 'lenses.html', type: 'contact-lenses' },
+            { id: '112', name: 'Bausch & Lomb Renu Solution', brand: 'Bausch & Lomb', price: 12.99, image: 'Images/Bausch & Lomb Renu Solution.jpeg', category: 'lenses', page: 'lenses.html', type: 'solutions' },
+            
+            // Additional products from brands.html
+            { id: '201', name: 'Ray-Ban Clubmaster', brand: 'Ray-Ban', price: 165.00, image: 'https://www.occhialando.eu/image/cache/data/luxottica_13/ray-ban-rb-3716-clubmaster-metal-9254g6-silver-on-blue-8056597767927-800x800.jpg', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses' },
+            { id: '202', name: 'Ray-Ban Round Metal', brand: 'Ray-Ban', price: 172.00, image: 'https://images.ray-ban.com/is/image/RayBan/8053672405163_0001.png?impolicy=SEO_1x1', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses' },
+            { id: '203', name: 'Ray-Ban Erika', brand: 'Ray-Ban', price: 158.00, image: 'https://www.surfstationstore.com/cdn/shop/products/bc348f74e3b15f0d11f3150891a46732_c79ab16f-eb1f-42f7-b6a5-f6329b8043b3_5000x.jpg?v=1722635634', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses' },
+            { id: '204', name: 'Ray-Ban Hexagonal', brand: 'Ray-Ban', price: 168.00, image: 'https://www.alensa.com/imagesCdn/35834/55100-800x600.jpg', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses' },
+            { id: '205', name: 'Ray-Ban Jackie Ohh', brand: 'Ray-Ban', price: 175.00, image: 'https://images.ray-ban.com/is/image/RayBan/8053672789782_shad_qt.png?impolicy=SEO_1x1', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses' },
+            { id: '206', name: 'Ray-Ban Aviator Large Metal', brand: 'Ray-Ban', price: 182.00, image: 'https://www.lifestyle-collection.com.pk/wp-content/uploads/2020/10/RB3025-001-58-58-1.jpg', category: 'frames', page: 'brands.html#ray-ban', type: 'sunglasses' },
+            
+            // Oakley products from brands.html
+            { id: '207', name: 'Oakley Sutro', brand: 'Oakley', price: 198.00, image: 'https://assets2.oakley.com/cdn-record-files-pi/9a2bb6b6-a71a-41f7-acd1-adcd00a383d1/4f38faee-6a08-4240-af63-adcd00bc056d/0OO9465__946501__P21__shad__qt.png', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses' },
+            { id: '208', name: 'Oakley Radar EV', brand: 'Oakley', price: 225.00, image: 'https://racycles.com/cdn/shop/files/43300.jpg?v=1759250460&width=1500', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses' },
+            { id: '209', name: 'Oakley Flak 2.0', brand: 'Oakley', price: 195.00, image: 'https://www.surfstationstore.com/cdn/shop/files/polishblk_5000x.jpg?v=1743129269', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses' },
+            { id: '210', name: 'Oakley Jawbreaker', brand: 'Oakley', price: 235.00, image: 'https://casablancapolo.com/cdn/shop/products/oakley-jawbraker-prizm-road-02.jpg?v=1677872618', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses' },
+            { id: '211', name: 'Oakley Half Jacket 2.0', brand: 'Oakley', price: 185.00, image: 'https://www.alensa.com/imagesCdn/36559/55945-800x600.jpg', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses' },
+            { id: '212', name: 'Oakley M Frame', brand: 'Oakley', price: 210.00, image: 'https://assets.cat5.com/images/catalog/products/3/6/3/5/4/0-650-oakley-si-ballistic-m-frame-alpha-matte-black-gray.jpg?v=79939', category: 'frames', page: 'brands.html#oakley', type: 'sunglasses' },
+            
+            // Prada products from brands.html
+            { id: '213', name: 'Prada Linea Rossa', brand: 'Prada', price: 425.00, image: 'https://slimages.macysassets.com/is/image/MCY/products/5/optimized/20306145_fpx.tif', category: 'frames', page: 'brands.html#prada', type: 'sunglasses' },
+            { id: '214', name: 'Prada Symbole', brand: 'Prada', price: 365.00, image: 'https://slimages.macysassets.com/is/image/MCY/products/9/optimized/22578529_fpx.tif', category: 'frames', page: 'brands.html#prada', type: 'sunglasses' },
+            { id: '215', name: 'Prada Cat Eye', brand: 'Prada', price: 385.00, image: 'https://cdn-images.farfetch-contents.com/21/23/42/52/21234252_51204560_600.jpg', category: 'frames', page: 'brands.html#prada', type: 'sunglasses' },
+            { id: '216', name: 'Prada Minimal', brand: 'Prada', price: 345.00, image: 'https://luxuryretail.co.uk/wp-content/uploads/2014/04/Luxuryretail_Prada-Minimal-Baroque-Sunglasses-white.jpg', category: 'frames', page: 'brands.html#prada', type: 'sunglasses' },
+            { id: '217', name: 'Prada Aviator', brand: 'Prada', price: 410.00, image: 'https://cdn.saksfifthavenue.com/is/image/saks/0400020858728?wid=900', category: 'frames', page: 'brands.html#prada', type: 'sunglasses' },
+            { id: '218', name: 'Prada Rectangle', brand: 'Prada', price: 375.00, image: 'https://cdn.saksfifthavenue.com/is/image/saks/0400019956846_BLACK?wid=600&hei=800&qlt=90&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0', category: 'frames', page: 'brands.html#prada', type: 'sunglasses' },
+            
+            // Gucci products from brands.html
+            { id: '219', name: 'Gucci GG0397S', brand: 'Gucci', price: 420.00, image: 'https://webassets.ashford.com/images/web/gucci_sunglasses/GG0397S-005_FXA.jpg', category: 'frames', page: 'brands.html#gucci', type: 'sunglasses' },
+            { id: '220', name: 'Gucci GG0397O', brand: 'Gucci', price: 395.00, image: 'https://media.misterspex.com/t_pl-tile/dpr_1/f_auto/v1/productimages/7935703/7935703_a', category: 'frames', page: 'brands.html#gucci', type: 'prescription' },
+            { id: '221', name: 'Gucci GG0396O', brand: 'Gucci', price: 410.00, image: 'https://parislunetier.com/cdn/shop/products/gucci-gg0396o-001-915598_1100x.jpg?v=1700093655', category: 'frames', page: 'brands.html#gucci', type: 'prescription' },
+            { id: '222', name: 'Gucci GG0395O', brand: 'Gucci', price: 435.00, image: 'https://eye4moda.com/wp-content/uploads/2021/07/Gucci_GG0395_S_001_Gold_Gray_889652174044.jpg', category: 'frames', page: 'brands.html#gucci', type: 'prescription' },
+            { id: '223', name: 'Gucci GG0394O', brand: 'Gucci', price: 395.00, image: 'https://images-na.ssl-images-amazon.com/images/I/61tAHwTgNtL._AC_UL600_SR600,600_.jpg', category: 'frames', page: 'brands.html#gucci', type: 'prescription' },
+            { id: '224', name: 'Gucci GG0393O', brand: 'Gucci', price: 425.00, image: 'https://www.eyespecs.com/gallery/554277924/1/lg/gucci-mens-eyeglasses-gg0392o-gg-0392-o-full-rim-optical-frame-1-lg.jpg', category: 'frames', page: 'brands.html#gucci', type: 'prescription' },
+            { id: '225', name: 'Gucci GG0392O', brand: 'Gucci', price: 445.00, image: 'https://cdn1.visiofactory.com/87974-large/gucci-gg0392o-002-51-19-gold-medium.jpg', category: 'frames', page: 'brands.html#gucci', type: 'prescription' }
+        ];
+
+        // ===== SEARCH FUNCTIONALITY =====
+        function performSearch(query, searchResultsElement) {
+            if (!query.trim()) {
+                searchResultsElement.innerHTML = '';
+                searchResultsElement.classList.remove('active');
+                return;
+            }
+
+            const searchTerms = query.toLowerCase().split(' ');
+            const results = allProducts.filter(product => {
+                const searchableText = `
+                    ${product.name.toLowerCase()} 
+                    ${product.brand.toLowerCase()} 
+                    ${product.category.toLowerCase()} 
+                    ${product.type.toLowerCase()}
+                `;
+                
+                return searchTerms.every(term => 
+                    searchableText.includes(term) ||
+                    (term.includes('glass') && (product.type.includes('sunglass') || product.type.includes('prescription'))) ||
+                    (term.includes('frame') && product.category.includes('frame')) ||
+                    (term.includes('lens') && product.category.includes('lens')) ||
+                    (term.includes('sunglass') && product.type.includes('sunglass')) ||
+                    (term.includes('reading') && product.type.includes('prescription')) ||
+                    (term.includes('contact') && product.type.includes('contact'))
+                );
+            });
+
+            displaySearchResults(results, searchResultsElement);
+        }
+
+        function displaySearchResults(results, searchResultsElement) {
+            searchResultsElement.innerHTML = '';
+
+            if (results.length === 0) {
+                searchResultsElement.innerHTML = '<div class="no-results">No products found</div>';
+            } else {
+                results.slice(0, 8).forEach(product => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}" class="search-result-image">
+                        <div class="search-result-info">
+                            <div class="search-result-name">${product.name}</div>
+                            <div class="search-result-brand">${product.brand}</div>
+                        </div>
+                        <div class="search-result-price">$${product.price.toFixed(2)}</div>
+                    `;
+                    resultItem.addEventListener('click', () => {
+                        localStorage.setItem('highlightProduct', product.id);
+                        window.location.href = product.page;
+                    });
+                    searchResultsElement.appendChild(resultItem);
+                });
+            }
+
+            searchResultsElement.classList.add('active');
+        }
+
+        // ===== MOBILE MENU FUNCTIONALITY =====
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+        
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        mobileMenuBackdrop.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        // ===== USER AUTHENTICATION STATE MANAGEMENT =====
+        function updateUserInterface() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userDropdown = document.getElementById('userDropdown');
+            const mobileAuthSection = document.getElementById('mobileAuthSection');
+            
+            // Desktop dropdown
+            if (currentUser) {
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">${currentUser.firstName}</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="ri-user-line"></i>
+                            <span>My Profile</span>
+                        </a>
+                        <a href="profile.html#orders" class="dropdown-item">
+                            <i class="ri-shopping-bag-line"></i>
+                            <span>My Orders</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="ri-logout-box-r-line"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                `;
+                
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">Account</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="login.html" class="dropdown-item">
+                            <i class="ri-login-box-line"></i>
+                            <span>Login</span>
+                        </a>
+                        <a href="signup.html" class="dropdown-item">
+                            <i class="ri-user-add-line"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </div>
+                `;
+            }
+            
+            // Mobile auth section
+            if (currentUser) {
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-user-info">
+                        <div class="mobile-user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <div>
+                            <div class="mobile-user-name">${currentUser.firstName} ${currentUser.lastName}</div>
+                            <div class="mobile-user-email">${currentUser.email}</div>
+                        </div>
+                    </div>
+                    <div class="mobile-auth-buttons">
+                        <a href="profile.html" class="btn btn-outline">My Profile</a>
+                        <a href="orders.html" class="btn btn-outline">My Orders</a>
+                        <button class="btn btn-primary" id="mobileLogoutBtn">Logout</button>
+                    </div>
+                `;
+                
+                document.getElementById('mobileLogoutBtn').addEventListener('click', logout);
+            } else {
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // ===== LOGOUT FUNCTION =====
+        function logout() {
+            localStorage.removeItem('currentUser');
+            updateUserInterface();
+            mobileMenu.classList.remove('open');
+        }
+        
+        // ===== INITIALIZE USER INTERFACE =====
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserInterface();
+            
+            // Initialize search functionality
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+            const mobileSearchInput = document.getElementById('mobileSearchInput');
+            const mobileSearchResults = document.getElementById('mobileSearchResults');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    performSearch(e.target.value, searchResults);
+                });
+                
+                document.addEventListener('click', (e) => {
+                    if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                        searchResults.classList.remove('active');
+                    }
+                });
+            }
+            
+            if (mobileSearchInput) {
+                mobileSearchInput.addEventListener('input', (e) => {
+                    performSearch(e.target.value, mobileSearchResults);
+                });
+                
+                document.addEventListener('click', (e) => {
+                    if (!mobileSearchInput.contains(e.target) && !mobileSearchResults.contains(e.target)) {
+                        mobileSearchResults.classList.remove('active');
+                    }
+                });
+            }
+        });
+        
+        // ===== CART FUNCTIONALITY =====
+        const cartButton = document.getElementById('cartButton');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const cartCount = document.querySelector('.cart-count');
+        
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        cartButton.addEventListener('click', () => {
+            cartSidebar.classList.add('open');
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+        });
+        
+        function updateCartDisplay() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="ri-shopping-cart-line"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                cartTotal.textContent = '$0.00';
+                cartCount.textContent = '0';
+            } else {
+                let total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price * item.quantity;
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <h4 class="cart-item-title">${item.name}</h4>
+                            <p class="cart-item-brand">${item.brand}</p>
+                            <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+                            <div class="cart-item-actions">
+                                <button class="quantity-btn decrease" data-index="${index}">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="quantity-btn increase" data-index="${index}">+</button>
+                                <button class="remove-item" data-index="${index}">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+                
+                cartTotal.textContent = `$${total.toFixed(2)}`;
+                cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+                
+                document.querySelectorAll('.decrease').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = e.target.dataset.index;
+                        if (cart[index].quantity > 1) {
+                            cart[index].quantity--;
+                        } else {
+                            cart.splice(index, 1);
+                        }
+                        saveCart();
+                        updateCartDisplay();
+                    });
+                });
+                
+                document.querySelectorAll('.increase').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = e.target.dataset.index;
+                        cart[index].quantity++;
+                        saveCart();
+                        updateCartDisplay();
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = e.target.closest('.remove-item').dataset.index;
+                        cart.splice(index, 1);
+                        saveCart();
+                        updateCartDisplay();
+                    });
+                });
+            }
+        }
+        
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+        
+        // ===== ADD TO CART FUNCTIONALITY =====
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const product = {
+                    id: e.target.dataset.id,
+                    name: e.target.dataset.name,
+                    brand: e.target.dataset.brand,
+                    price: parseFloat(e.target.dataset.price),
+                    image: e.target.dataset.image,
+                    quantity: 1
+                };
+                
+                const existingItem = cart.find(item => item.id === product.id);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push(product);
+                }
+                
+                saveCart();
+                updateCartDisplay();
+                
+                const originalText = e.target.textContent;
+                e.target.textContent = 'Added!';
+                e.target.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    e.target.textContent = originalText;
+                    e.target.style.background = '';
+                }, 1500);
+            });
+        });
+        
+        // ===== CHECKOUT BUTTON FUNCTIONALITY =====
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (currentUser) {
+                window.location.href = 'checkout.html';
+            } else {
+                localStorage.setItem('returnUrl', 'checkout.html');
+                window.location.href = 'login.html';
+            }
+        });
+        
+        // ===== QUICK VIEW FUNCTIONALITY =====
+        document.querySelectorAll('.quick-view-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const productId = e.target.dataset.productId;
+                window.location.href = `product-details.html?id=${productId}`;
+            });
+        });
+        
+        // ===== COMPARE BUTTON FUNCTIONALITY =====
+        function initializeCompareButtons() {
+            document.querySelectorAll('.compare-btn').forEach(button => {
+                const productId = button.dataset.id;
+                const comparedProducts = JSON.parse(localStorage.getItem('comparedProducts')) || [];
+                
+                if (comparedProducts.includes(productId)) {
+                    button.classList.add('added');
+                    button.innerHTML = '<i class="ri-check-line"></i> Added';
+                } else if (comparedProducts.length >= 4) {
+                    button.classList.add('disabled');
+                    button.innerHTML = '<i class="ri-scales-3-line"></i> Max Reached';
+                }
+                
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const productId = this.dataset.id;
+                    const productName = this.dataset.name;
+                    let comparedProducts = JSON.parse(localStorage.getItem('comparedProducts')) || [];
+                    
+                    if (comparedProducts.includes(productId)) {
+                        comparedProducts = comparedProducts.filter(id => id !== productId);
+                        this.classList.remove('added');
+                        this.innerHTML = '<i class="ri-scales-3-line"></i> Compare';
+                        showNotification(`${productName} removed from comparison`);
+                    } else {
+                        if (comparedProducts.length >= 4) {
+                            showNotification('Maximum of 4 products can be compared. Remove one to add another.');
+                            return;
+                        }
+                        
+                        comparedProducts.push(productId);
+                        this.classList.add('added');
+                        this.innerHTML = '<i class="ri-check-line"></i> Added';
+                        showNotification(`${productName} added to comparison`);
+                    }
+                    
+                    if (comparedProducts.length >= 4) {
+                        document.querySelectorAll('.compare-btn:not(.added)').forEach(btn => {
+                            btn.classList.add('disabled');
+                            btn.innerHTML = '<i class="ri-scales-3-line"></i> Max Reached';
+                        });
+                    } else {
+                        document.querySelectorAll('.compare-btn.disabled').forEach(btn => {
+                            btn.classList.remove('disabled');
+                            btn.innerHTML = '<i class="ri-scales-3-line"></i> Compare';
+                        });
+                    }
+                    
+                    localStorage.setItem('comparedProducts', JSON.stringify(comparedProducts));
+                });
+            });
+        }
+
+        // ===== NOTIFICATION FUNCTION =====
+        function showNotification(message) {
+            let notification = document.getElementById('compareNotification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'compareNotification';
+                notification.className = 'compare-notification';
+                notification.innerHTML = `
+                    <i class="ri-scales-3-line"></i>
+                    <div class="notification-content">
+                        <div class="notification-title">Product Comparison</div>
+                        <div class="notification-message">${message}</div>
+                    </div>
+                    <a href="compare.html" class="view-comparison">View Comparison</a>
+                `;
+                document.body.appendChild(notification);
+            } else {
+                notification.querySelector('.notification-message').textContent = message;
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // ===== INITIALIZE COMPARE BUTTONS =====
+        document.addEventListener('DOMContentLoaded', initializeCompareButtons);
+        
+        // ===== BACK TO TOP FUNCTIONALITY =====
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // ===== INITIALIZE CART DISPLAY =====
+        updateCartDisplay();
+    </script>
+</body>
+</html>

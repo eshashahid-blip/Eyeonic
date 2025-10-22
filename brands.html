@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyeonic | Brands</title>
+    <link rel="icon" type="png" sizes="48x48" href="Eyeonic.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #6366f1;
+            --dark-900: #0f172a;
+            --dark-800: #1e293b;
+            --dark-700: #334155;
+            --dark-600: #475569;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --white: #ffffff;
+            --black: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--gray-100);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 100px;
+        }
+        
+        nav {
+            display: none;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        /* User Dropdown */
+        .user-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .user-dropdown-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .user-dropdown-btn:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-700);
+            display: none;
+        }
+        
+        .user-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background-color: var(--white);
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 8px;
+            z-index: 100;
+            margin-top: 8px;
+        }
+        
+        .user-dropdown:hover .user-dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--gray-100);
+        }
+        
+        .dropdown-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background-color: var(--gray-200);
+            margin: 8px 0;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.875rem;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--gray-300);
+            background-color: transparent;
+            color: var(--gray-700);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            backdrop-filter: blur(5px);
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .mobile-menu-content {
+            position: relative;
+            background-color: var(--white);
+            width: 320px;
+            max-width: 100%;
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+        
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 0 24px;
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            padding: 8px 0;
+            color: var(--gray-600);
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        
+        .mobile-nav-link:hover, .mobile-nav-link.active {
+            color: var(--primary);
+        }
+        
+        .mobile-auth-section {
+            padding: 24px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 24px;
+        }
+        
+        .mobile-user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .mobile-user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .mobile-user-name {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+        
+        .mobile-user-email {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .mobile-auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .page-description {
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 64px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+        }
+        
+        .section-description {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            max-width: 32rem;
+            margin: 0 auto 48px;
+        }
+        
+        /* Brand Section Styles */
+        .brand-section {
+            margin-bottom: 80px;
+        }
+        
+        .brand-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 48px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .brand-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+        }
+        
+        .brand-icon i {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+        
+        .brand-info h4 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .brand-info p {
+            font-size: 1rem;
+            color: var(--gray-600);
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .product-info {
+            padding: 16px;
+        }
+        
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .product-brand {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            color: #fbbf24;
+            font-size: 0.75rem;
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            padding: 8px 12px;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cart-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--gray-700);
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+        
+        .cart-items {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .cart-item-brand {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+        
+        .cart-item-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--gray-300);
+            background: var(--white);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .quantity {
+            margin: 0 8px;
+            font-weight: 600;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            cursor: pointer;
+            margin-left: auto;
+        }
+        
+        .cart-footer {
+            padding: 24px;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--gray-500);
+        }
+        
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--gray-900);
+            color: var(--white);
+            padding: 48px 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+        
+        .footer-brand {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        
+        .footer-text {
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gray-800);
+            border-radius: 8px;
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--gray-700);
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-link {
+            margin-bottom: 8px;
+        }
+        
+        .footer-link a {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link a:hover {
+            color: var(--white);
+        }
+        
+        .footer-contact {
+            color: var(--gray-300);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 12px;
+        }
+        
+        .footer-contact a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-contact a:hover {
+            color: #60a5fa;
+        }
+        
+        .footer-divider {
+            border-top: 1px solid var(--gray-800);
+            margin-top: 32px;
+            padding-top: 32px;
+            text-align: center;
+            color: var(--gray-400);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Compare Button Styles */
+        .compare-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1px solid var(--gray-300);
+            background-color: transparent;
+            color: var(--gray-50);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .compare-btn:hover {
+            color: #000;
+            background-color: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+        
+        .compare-btn.added {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .compare-btn.disabled {
+            background-color: var(--gray-100);
+            border-color: var(--gray-300);
+            color: var(--gray-400);
+            cursor: not-allowed;
+        }
+        
+        /* Compare Notification */
+        .compare-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            max-width: 400px;
+        }
+        
+        .compare-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .compare-notification i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+        
+        .notification-message {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+        
+        .view-comparison {
+            font-size: 0.875rem;
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .view-comparison:hover {
+            text-decoration: underline;
+        }
+        
+        /* Media Queries */
+        @media (min-width: 480px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (min-width: 768px) {
+            nav {
+                display: flex;
+                gap: 32px;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .user-name {
+                display: block;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                
+                <nav>
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="frames.html" class="nav-link">Frames</a>
+                    <a href="lenses.html" class="nav-link">Lenses</a>
+                    <a href="brands.html" class="nav-link active">Brands</a>
+                    <a href="categories.html" class="nav-link">Categories</a>
+                    <a href="compare.html" class="nav-link">Compare</a>
+                    <a href="contact.html" class="nav-link">Contact Us</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="cart-icon" id="cartButton">
+                        <i class="ri-shopping-cart-line"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                    
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <!-- This will be populated by JavaScript -->
+                    </div>
+                    
+                    <button class="mobile-menu-btn" id="mobileMenuButton">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="backdrop" id="mobileMenuBackdrop"></div>
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <a href="index.html" class="logo">
+                    <img src="Eyeonic.png" alt="Eyeonic" class="logo-img">
+                </a>
+                <button class="close-menu-btn" id="closeMobileMenu">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            
+            <nav class="mobile-nav">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="frames.html" class="mobile-nav-link">Frames</a>
+                <a href="lenses.html" class="mobile-nav-link">Lenses</a>
+                <a href="brands.html" class="mobile-nav-link">Brands</a>
+                <a href="compare.html" class="mobile-nav-link">Compare</a>
+                <a href="categories.html" class="mobile-nav-link">Categories</a>
+                <a href="contact.html" class="mobile-nav-link">Contact Us</a>
+            </nav>
+            
+            <!-- Mobile Authentication Section -->
+            <div class="mobile-auth-section" id="mobileAuthSection">
+                <!-- This will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Premium Eyewear Brands</h1>
+            <p class="page-description">Discover the world's finest eyewear brands, each offering unique style, innovation, and quality craftsmanship</p>
+        </div>
+    </section>
+
+    <!-- Brands Introduction -->
+    <section>
+        <div class="container">
+            <h3 class="section-title">Our Featured Brands</h3>
+            <p class="section-description">Explore premium eyewear from internationally renowned brands trusted by millions worldwide</p>
+        </div>
+    </section>
+
+    <!-- Ray-Ban Section -->
+    <section id="ray-ban" class="brand-section">
+        <div class="container">
+            <div class="brand-header">
+                <div class="brand-icon">
+                    <i class="ri-glasses-fill"></i>
+                </div>
+                <div class="brand-info">
+                    <h4>Ray-Ban</h4>
+                    <p>Iconic American brand known for timeless designs like Aviator and Wayfarer</p>
+                </div>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Ray-Ban Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.occhialando.eu/image/cache/data/luxottica_16/ray-ban-rb-3625-new-aviator-00151-gold-8056597948418-800x800.jpg" alt="Ray-Ban Aviator Classic">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="1">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="1" data-name="Ray-Ban Aviator Classic" data-brand="Ray-Ban" data-price="154.00" data-image="https://www.occhialando.eu/image/cache/data/luxottica_16/ray-ban-rb-3625-new-aviator-00151-gold-8056597948418-800x800.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="1" 
+                                        data-name="Ray-Ban Aviator Classic" 
+                                        data-brand="Ray-Ban" 
+                                        data-price="154.00" 
+                                        data-image="https://www.occhialando.eu/image/cache/data/luxottica_16/ray-ban-rb-3625-new-aviator-00151-gold-8056597948418-800x800.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Aviator Classic</h4>
+                        <p class="product-brand">Ray-Ban</p>
+                        <div class="product-price">
+                            <p class="price">$154.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ray-Ban Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn-images.farfetch-contents.com/13/34/08/50/13340850_54362791_600.jpg" alt="Ray-Ban Wayfarer">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="202">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="202" data-name="Ray-Ban Wayfarer" data-brand="Ray-Ban" data-price="189.00" data-image="https://cdn-images.farfetch-contents.com/13/34/08/50/13340850_54362791_600.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="202" 
+                                        data-name="Ray-Ban Wayfarer" 
+                                        data-brand="Ray-Ban" 
+                                        data-price="189.00" 
+                                        data-image="https://cdn-images.farfetch-contents.com/13/34/08/50/13340850_54362791_600.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Wayfarer</h4>
+                        <p class="product-brand">Ray-Ban</p>
+                        <div class="product-price">
+                            <p class="price">$189.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ray-Ban Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.occhialando.eu/image/cache/data/luxottica_13/ray-ban-rb-3716-clubmaster-metal-9254g6-silver-on-blue-8056597767927-800x800.jpg" alt="Ray-Ban Clubmaster">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="201">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="201" data-name="Ray-Ban Clubmaster" data-brand="Ray-Ban" data-price="165.00" data-image="https://www.occhialando.eu/image/cache/data/luxottica_13/ray-ban-rb-3716-clubmaster-metal-9254g6-silver-on-blue-8056597767927-800x800.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="201" 
+                                        data-name="Ray-Ban Clubmaster" 
+                                        data-brand="Ray-Ban" 
+                                        data-price="165.00" 
+                                        data-image="https://www.occhialando.eu/image/cache/data/luxottica_13/ray-ban-rb-3716-clubmaster-metal-9254g6-silver-on-blue-8056597767927-800x800.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Clubmaster</h4>
+                        <p class="product-brand">Ray-Ban</p>
+                        <div class="product-price">
+                            <p class="price">$165.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ray-Ban Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.ray-ban.com/is/image/RayBan/8053672405163_0001.png?impolicy=SEO_1x1" alt="Ray-Ban Round Metal">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="203">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="203" data-name="Ray-Ban Round Metal" data-brand="Ray-Ban" data-price="172.00" data-image="https://images.ray-ban.com/is/image/RayBan/8053672405163_0001.png?impolicy=SEO_1x1">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="203" 
+                                        data-name="Ray-Ban Round Metal" 
+                                        data-brand="Ray-Ban" 
+                                        data-price="172.00" 
+                                        data-image="https://images.ray-ban.com/is/image/RayBan/8053672405163_0001.png?impolicy=SEO_1x1">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Round Metal</h4>
+                        <p class="product-brand">Ray-Ban</p>
+                        <div class="product-price">
+                            <p class="price">$172.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ray-Ban Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.surfstationstore.com/cdn/shop/products/bc348f74e3b15f0d11f3150891a46732_c79ab16f-eb1f-42f7-b6a5-f6329b8043b3_5000x.jpg?v=1722635634" alt="Ray-Ban Erika">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="204">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="204" data-name="Ray-Ban Erika" data-brand="Ray-Ban" data-price="158.00" data-image="https://www.surfstationstore.com/cdn/shop/products/bc348f74e3b15f0d11f3150891a46732_c79ab16f-eb1f-42f7-b6a5-f6329b8043b3_5000x.jpg?v=1722635634">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="204" 
+                                        data-name="Ray-Ban Erika" 
+                                        data-brand="Ray-Ban" 
+                                        data-price="158.00" 
+                                        data-image="https://www.surfstationstore.com/cdn/shop/products/bc348f74e3b15f0d11f3150891a46732_c79ab16f-eb1f-42f7-b6a5-f6329b8043b3_5000x.jpg?v=1722635634">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Erika</h4>
+                        <p class="product-brand">Ray-Ban</p>
+                        <div class="product-price">
+                            <p class="price">$158.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ray-Ban Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.alensa.com/imagesCdn/35834/55100-800x600.jpg" alt="Ray-Ban Hexagonal">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="205">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="205" data-name="Ray-Ban Hexagonal" data-brand="Ray-Ban" data-price="168.00" data-image="https://www.alensa.com/imagesCdn/35834/55100-800x600.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="205" 
+                                        data-name="Ray-Ban Hexagonal" 
+                                        data-brand="Ray-Ban" 
+                                        data-price="168.00" 
+                                        data-image="https://www.alensa.com/imagesCdn/35834/55100-800x600.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Hexagonal</h4>
+                        <p class="product-brand">Ray-Ban</p>
+                        <div class="product-price">
+                            <p class="price">$168.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ray-Ban Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.ray-ban.com/is/image/RayBan/8053672789782_shad_qt.png?impolicy=SEO_1x1" alt="Ray-Ban Jackie Ohh">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="206">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="206" data-name="Ray-Ban Jackie Ohh" data-brand="Ray-Ban" data-price="175.00" data-image="https://images.ray-ban.com/is/image/RayBan/8053672789782_shad_qt.png?impolicy=SEO_1x1">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="206" 
+                                        data-name="Ray-Ban Jackie Ohh" 
+                                        data-brand="Ray-Ban" 
+                                        data-price="175.00" 
+                                        data-image="https://images.ray-ban.com/is/image/RayBan/8053672789782_shad_qt.png?impolicy=SEO_1x1">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Jackie Ohh</h4>
+                        <p class="product-brand">Ray-Ban</p>
+                        <div class="product-price">
+                            <p class="price">$175.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ray-Ban Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.lifestyle-collection.com.pk/wp-content/uploads/2020/10/RB3025-001-58-58-1.jpg" alt="Ray-Ban Aviator Large Metal">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                               <button class="btn btn-secondary quick-view-btn" data-product-id="207">Quick View</button> 
+                                <button class="btn btn-primary add-to-cart" data-id="207" data-name="Ray-Ban Aviator Large Metal" data-brand="Ray-Ban" data-price="182.00" data-image="https://www.lifestyle-collection.com.pk/wp-content/uploads/2020/10/RB3025-001-58-58-1.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="207" 
+                                        data-name="Ray-Ban Aviator Large Metal" 
+                                        data-brand="Ray-Ban" 
+                                        data-price="182.00" 
+                                        data-image="https://www.lifestyle-collection.com.pk/wp-content/uploads/2020/10/RB3025-001-58-58-1.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Ray-Ban Aviator Large Metal</h4>
+                        <p class="product-brand">Ray-Ban</p>
+                        <div class="product-price">
+                            <p class="price">$182.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oakley Section -->
+    <section id="oakley" class="brand-section">
+        <div class="container">
+            <div class="brand-header">
+                <div class="brand-icon">
+                    <i class="ri-glasses-2-fill"></i>
+                </div>
+                <div class="brand-info">
+                    <h4>Oakley</h4>
+                    <p>Performance eyewear with advanced lens technology for sports and active lifestyle</p>
+                </div>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Oakley Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.absolute-snow.co.uk/fullsize/img_C-75136-BLK3_00.jpg" alt="Oakley Holbrook">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="2">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="2" data-name="Oakley Holbrook" data-brand="Oakley" data-price="186.00" data-image="https://cdn.absolute-snow.co.uk/fullsize/img_C-75136-BLK3_00.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="2" 
+                                        data-name="Oakley Holbrook" 
+                                        data-brand="Oakley" 
+                                        data-price="186.00" 
+                                        data-image="https://cdn.absolute-snow.co.uk/fullsize/img_C-75136-BLK3_00.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Oakley Holbrook</h4>
+                        <p class="product-brand">Oakley</p>
+                        <div class="product-price">
+                            <p class="price">$186.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oakley Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets2.oakley.com/cdn-record-files-pi/a2cd5af8-984e-4086-9a13-b01a009b62bf/52e1fc2e-8735-44fe-be2c-b01a00b0db7b/0OO9289__928901__P21__shad__qt.png?impolicy=OO_ratio&width=3000" alt="Oakley Frogskins">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="10">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="10" data-name="Oakley Frogskins" data-brand="Oakley" data-price="219.00" data-image="https://assets2.oakley.com/cdn-record-files-pi/a2cd5af8-984e-4086-9a13-b01a009b62bf/52e1fc2e-8735-44fe-be2c-b01a00b0db7b/0OO9289__928901__P21__shad__qt.png?impolicy=OO_ratio&width=3000">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="10" 
+                                        data-name="Oakley Frogskins" 
+                                        data-brand="Oakley" 
+                                        data-price="219.00" 
+                                        data-image="https://assets2.oakley.com/cdn-record-files-pi/a2cd5af8-984e-4086-9a13-b01a009b62bf/52e1fc2e-8735-44fe-be2c-b01a00b0db7b/0OO9289__928901__P21__shad__qt.png?impolicy=OO_ratio&width=3000">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Oakley Frogskins</h4>
+                        <p class="product-brand">Oakley</p>
+                        <div class="product-price">
+                            <p class="price">$219.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oakley Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets2.oakley.com/cdn-record-files-pi/9a2bb6b6-a71a-41f7-acd1-adcd00a383d1/4f38faee-6a08-4240-af63-adcd00bc056d/0OO9465__946501__P21__shad__qt.png" alt="Oakley Sutro">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="208">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="208" data-name="Oakley Sutro" data-brand="Oakley" data-price="198.00" data-image="https://assets2.oakley.com/cdn-record-files-pi/9a2bb6b6-a71a-41f7-acd1-adcd00a383d1/4f38faee-6a08-4240-af63-adcd00bc056d/0OO9465__946501__P21__shad__qt.png">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="208" 
+                                        data-name="Oakley Sutro" 
+                                        data-brand="Oakley" 
+                                        data-price="198.00" 
+                                        data-image="https://assets2.oakley.com/cdn-record-files-pi/9a2bb6b6-a71a-41f7-acd1-adcd00a383d1/4f38faee-6a08-4240-af63-adcd00bc056d/0OO9465__946501__P21__shad__qt.png">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Oakley Sutro</h4>
+                        <p class="product-brand">Oakley</p>
+                        <div class="product-price">
+                            <p class="price">$198.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oakley Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://racycles.com/cdn/shop/files/43300.jpg?v=1759250460&width=1500" alt="Oakley Radar EV">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="209">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="209" data-name="Oakley Radar EV" data-brand="Oakley" data-price="225.00" data-image="https://racycles.com/cdn/shop/files/43300.jpg?v=1759250460&width=1500">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="209" 
+                                        data-name="Oakley Radar EV" 
+                                        data-brand="Oakley" 
+                                        data-price="225.00" 
+                                        data-image="https://racycles.com/cdn/shop/files/43300.jpg?v=1759250460&width=1500">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Oakley Radar EV</h4>
+                        <p class="product-brand">Oakley</p>
+                        <div class="product-price">
+                            <p class="price">$225.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oakley Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.surfstationstore.com/cdn/shop/files/polishblk_5000x.jpg?v=1743129269" alt="Oakley Flak 2.0">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="210">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="210" data-name="Oakley Flak 2.0" data-brand="Oakley" data-price="195.00" data-image="https://www.surfstationstore.com/cdn/shop/files/polishblk_5000x.jpg?v=1743129269">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="210" 
+                                        data-name="Oakley Flak 2.0" 
+                                        data-brand="Oakley" 
+                                        data-price="195.00" 
+                                        data-image="https://www.surfstationstore.com/cdn/shop/files/polishblk_5000x.jpg?v=1743129269">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Oakley Flak 2.0</h4>
+                        <p class="product-brand">Oakley</p>
+                        <div class="product-price">
+                            <p class="price">$195.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oakley Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://casablancapolo.com/cdn/shop/products/oakley-jawbraker-prizm-road-02.jpg?v=1677872618" alt="Oakley Jawbreaker">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="211">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="211" data-name="Oakley Jawbreaker" data-brand="Oakley" data-price="235.00" data-image="https://casablancapolo.com/cdn/shop/products/oakley-jawbraker-prizm-road-02.jpg?v=1677872618">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="211" 
+                                        data-name="Oakley Jawbreaker" 
+                                        data-brand="Oakley" 
+                                        data-price="235.00" 
+                                        data-image="https://casablancapolo.com/cdn/shop/products/oakley-jawbraker-prizm-road-02.jpg?v=1677872618">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Oakley Jawbreaker</h4>
+                        <p class="product-brand">Oakley</p>
+                        <div class="product-price">
+                            <p class="price">$235.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oakley Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.alensa.com/imagesCdn/36559/55945-800x600.jpg" alt="Oakley Half Jacket 2.0">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="212">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="212" data-name="Oakley Half Jacket 2.0" data-brand="Oakley" data-price="185.00" data-image="https://www.alensa.com/imagesCdn/36559/55945-800x600.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="212" 
+                                        data-name="Oakley Half Jacket 2.0" 
+                                        data-brand="Oakley" 
+                                        data-price="185.00" 
+                                        data-image="https://www.alensa.com/imagesCdn/36559/55945-800x600.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Oakley Half Jacket 2.0</h4>
+                        <p class="product-brand">Oakley</p>
+                        <div class="product-price">
+                            <p class="price">$185.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oakley Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://assets.cat5.com/images/catalog/products/3/6/3/5/4/0-650-oakley-si-ballistic-m-frame-alpha-matte-black-gray.jpg?v=79939" alt="Oakley M Frame">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="213">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="213" data-name="Oakley M Frame" data-brand="Oakley" data-price="210.00" data-image="https://assets.cat5.com/images/catalog/products/3/6/3/5/4/0-650-oakley-si-ballistic-m-frame-alpha-matte-black-gray.jpg?v=79939">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="213" 
+                                        data-name="Oakley M Frame" 
+                                        data-brand="Oakley" 
+                                        data-price="210.00" 
+                                        data-image="https://assets.cat5.com/images/catalog/products/3/6/3/5/4/0-650-oakley-si-ballistic-m-frame-alpha-matte-black-gray.jpg?v=79939">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Oakley M Frame</h4>
+                        <p class="product-brand">Oakley</p>
+                        <div class="product-price">
+                            <p class="price">$210.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prada Section -->
+    <section id="prada" class="brand-section">
+        <div class="container">
+            <div class="brand-header">
+                <div class="brand-icon">
+                    <i class="ri-glasses-fill"></i>
+                </div>
+                <div class="brand-info">
+                    <h4>Prada</h4>
+                    <p>Luxury Italian fashion house offering sophisticated and elegant eyewear designs</p>
+                </div>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Prada Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.alensa.com/imagesCdn/41852/63832-800x600.jpg" alt="Prada PR 15WV">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="3">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="3" data-name="Prada PR 15WV" data-brand="Prada" data-price="312.00" data-image="https://www.alensa.com/imagesCdn/41852/63832-800x600.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="3" 
+                                        data-name="Prada PR 15WV" 
+                                        data-brand="Prada" 
+                                        data-price="312.00" 
+                                        data-image="https://www.alensa.com/imagesCdn/41852/63832-800x600.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Prada PR 15WV</h4>
+                        <p class="product-brand">Prada</p>
+                        <div class="product-price">
+                            <p class="price">$312.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prada Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://img.edel-optics.co.uk/eoProductsGlassesSunglasses/640/nobg/Prada-PR-19WS-1AB5S0.jpg" alt="Prada PR 19WS">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="11">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="11" data-name="Prada PR 19WS" data-brand="Prada" data-price="395.00" data-image="https://img.edel-optics.co.uk/eoProductsGlassesSunglasses/640/nobg/Prada-PR-19WS-1AB5S0.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="11" 
+                                        data-name="Prada PR 19WS" 
+                                        data-brand="Prada" 
+                                        data-price="395.00" 
+                                        data-image="https://img.edel-optics.co.uk/eoProductsGlassesSunglasses/640/nobg/Prada-PR-19WS-1AB5S0.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Prada PR 19WS</h4>
+                        <p class="product-brand">Prada</p>
+                        <div class="product-price">
+                            <p class="price">$395.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prada Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://slimages.macysassets.com/is/image/MCY/products/5/optimized/20306145_fpx.tif" alt="Prada Linea Rossa">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="214">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="214" data-name="Prada Linea Rossa" data-brand="Prada" data-price="425.00" data-image="https://slimages.macysassets.com/is/image/MCY/products/5/optimized/20306145_fpx.tif">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="214" 
+                                        data-name="Prada Linea Rossa" 
+                                        data-brand="Prada" 
+                                        data-price="425.00" 
+                                        data-image="https://slimages.macysassets.com/is/image/MCY/products/5/optimized/20306145_fpx.tif">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Prada Linea Rossa</h4>
+                        <p class="product-brand">Prada</p>
+                        <div class="product-price">
+                            <p class="price">$425.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prada Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://slimages.macysassets.com/is/image/MCY/products/9/optimized/22578529_fpx.tif" alt="Prada Symbole">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="215">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="215" data-name="Prada Symbole" data-brand="Prada" data-price="365.00" data-image="https://slimages.macysassets.com/is/image/MCY/products/9/optimized/22578529_fpx.tif">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="215" 
+                                        data-name="Prada Symbole" 
+                                        data-brand="Prada" 
+                                        data-price="365.00" 
+                                        data-image="https://slimages.macysassets.com/is/image/MCY/products/9/optimized/22578529_fpx.tif">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Prada Symbole</h4>
+                        <p class="product-brand">Prada</p>
+                        <div class="product-price">
+                            <p class="price">$365.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prada Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn-images.farfetch-contents.com/21/23/42/52/21234252_51204560_600.jpg" alt="Prada Cat Eye">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="216">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="216" data-name="Prada Cat Eye" data-brand="Prada" data-price="385.00" data-image="https://cdn-images.farfetch-contents.com/21/23/42/52/21234252_51204560_600.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="216" 
+                                        data-name="Prada Cat Eye" 
+                                        data-brand="Prada" 
+                                        data-price="385.00" 
+                                        data-image="https://cdn-images.farfetch-contents.com/21/23/42/52/21234252_51204560_600.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Prada Cat Eye</h4>
+                        <p class="product-brand">Prada</p>
+                        <div class="product-price">
+                            <p class="price">$385.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prada Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://luxuryretail.co.uk/wp-content/uploads/2014/04/Luxuryretail_Prada-Minimal-Baroque-Sunglasses-white.jpg" alt="Prada Minimal">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="217">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="217" data-name="Prada Minimal" data-brand="Prada" data-price="345.00" data-image="https://luxuryretail.co.uk/wp-content/uploads/2014/04/Luxuryretail_Prada-Minimal-Baroque-Sunglasses-white.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="217" 
+                                        data-name="Prada Minimal" 
+                                        data-brand="Prada" 
+                                        data-price="345.00" 
+                                        data-image="https://luxuryretail.co.uk/wp-content/uploads/2014/04/Luxuryretail_Prada-Minimal-Baroque-Sunglasses-white.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Prada Minimal</h4>
+                        <p class="product-brand">Prada</p>
+                        <div class="product-price">
+                            <p class="price">$345.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prada Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.saksfifthavenue.com/is/image/saks/0400020858728?wid=900" alt="Prada Aviator">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="218">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="218" data-name="Prada Aviator" data-brand="Prada" data-price="410.00" data-image="https://cdn.saksfifthavenue.com/is/image/saks/0400020858728?wid=900">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="218" 
+                                        data-name="Prada Aviator" 
+                                        data-brand="Prada" 
+                                        data-price="410.00" 
+                                        data-image="https://cdn.saksfifthavenue.com/is/image/saks/0400020858728?wid=900">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Prada Aviator</h4>
+                        <p class="product-brand">Prada</p>
+                        <div class="product-price">
+                            <p class="price">$410.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prada Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn.saksfifthavenue.com/is/image/saks/0400019956846_BLACK?wid=600&hei=800&qlt=90&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0" alt="Prada Rectangle">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="219">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="219" data-name="Prada Rectangle" data-brand="Prada" data-price="375.00" data-image="https://cdn.saksfifthavenue.com/is/image/saks/0400019956846_BLACK?wid=600&hei=800&qlt=90&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="219" 
+                                        data-name="Prada Rectangle" 
+                                        data-brand="Prada" 
+                                        data-price="375.00" 
+                                        data-image="https://cdn.saksfifthavenue.com/is/image/saks/0400019956846_BLACK?wid=600&hei=800&qlt=90&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Prada Rectangle</h4>
+                        <p class="product-brand">Prada</p>
+                        <div class="product-price">
+                            <p class="price">$375.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gucci Section -->
+    <section id="gucci" class="brand-section">
+        <div class="container">
+            <div class="brand-header">
+                <div class="brand-icon">
+                    <i class="ri-glasses-2-fill"></i>
+                </div>
+                <div class="brand-info">
+                    <h4>Gucci</h4>
+                    <p>High-fashion Italian brand with bold, distinctive designs and luxury appeal</p>
+                </div>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Gucci Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.eyespecs.com/gallery-option/554277924/1/gucci-mens-eyeglasses-gg0398o-gg-0398-o-rimless-optical-frame-gold-green-red-002-lens-58-bridge-15-temple-150mm-889652173801-1.jpg" alt="Gucci GG0398O">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="5">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="5" data-name="Gucci GG0398O" data-brand="Gucci" data-price="380.00" data-image="https://www.eyespecs.com/gallery-option/554277924/1/gucci-mens-eyeglasses-gg0398o-gg-0398-o-rimless-optical-frame-gold-green-red-002-lens-58-bridge-15-temple-150mm-889652173801-1.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="5" 
+                                        data-name="Gucci GG0398O" 
+                                        data-brand="Gucci" 
+                                        data-price="380.00" 
+                                        data-image="https://www.eyespecs.com/gallery-option/554277924/1/gucci-mens-eyeglasses-gg0398o-gg-0398-o-rimless-optical-frame-gold-green-red-002-lens-58-bridge-15-temple-150mm-889652173801-1.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Gucci GG0398O</h4>
+                        <p class="product-brand">Gucci</p>
+                        <div class="product-price">
+                            <p class="price">$380.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gucci Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://webassets.ashford.com/images/web/gucci_sunglasses/GG0397S-005_FXA.jpg" alt="Gucci GG0397S">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="220">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="220" data-name="Gucci GG0397S" data-brand="Gucci" data-price="420.00" data-image="https://webassets.ashford.com/images/web/gucci_sunglasses/GG0397S-005_FXA.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="220" 
+                                        data-name="Gucci GG0397S" 
+                                        data-brand="Gucci" 
+                                        data-price="420.00" 
+                                        data-image="https://webassets.ashford.com/images/web/gucci_sunglasses/GG0397S-005_FXA.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Gucci GG0397S</h4>
+                        <p class="product-brand">Gucci</p>
+                        <div class="product-price">
+                            <p class="price">$420.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gucci Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://media.misterspex.com/t_pl-tile/dpr_1/f_auto/v1/productimages/7935703/7935703_a" alt="Gucci GG0397O">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="221">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="221" data-name="Gucci GG0397O" data-brand="Gucci" data-price="395.00" data-image="https://media.misterspex.com/t_pl-tile/dpr_1/f_auto/v1/productimages/7935703/7935703_a">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="221" 
+                                        data-name="Gucci GG0397O" 
+                                        data-brand="Gucci" 
+                                        data-price="395.00" 
+                                        data-image="https://media.misterspex.com/t_pl-tile/dpr_1/f_auto/v1/productimages/7935703/7935703_a">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Gucci GG0397O</h4>
+                        <p class="product-brand">Gucci</p>
+                        <div class="product-price">
+                            <p class="price">$395.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gucci Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://parislunetier.com/cdn/shop/products/gucci-gg0396o-001-915598_1100x.jpg?v=1700093655" alt="Gucci GG0396O">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="222">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="222" data-name="Gucci GG0396O" data-brand="Gucci" data-price="410.00" data-image="https://parislunetier.com/cdn/shop/products/gucci-gg0396o-001-915598_1100x.jpg?v=1700093655">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="222" 
+                                        data-name="Gucci GG0396O" 
+                                        data-brand="Gucci" 
+                                        data-price="410.00" 
+                                        data-image="https://parislunetier.com/cdn/shop/products/gucci-gg0396o-001-915598_1100x.jpg?v=1700093655">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Gucci GG0396O</h4>
+                        <p class="product-brand">Gucci</p>
+                        <div class="product-price">
+                            <p class="price">$410.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gucci Product 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://eye4moda.com/wp-content/uploads/2021/07/Gucci_GG0395_S_001_Gold_Gray_889652174044.jpg" alt="Gucci GG0395O">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="223">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="223" data-name="Gucci GG0395O" data-brand="Gucci" data-price="435.00" data-image="https://eye4moda.com/wp-content/uploads/2021/07/Gucci_GG0395_S_001_Gold_Gray_889652174044.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="223" 
+                                        data-name="Gucci GG0395O" 
+                                        data-brand="Gucci" 
+                                        data-price="435.00" 
+                                        data-image="https://eye4moda.com/wp-content/uploads/2021/07/Gucci_GG0395_S_001_Gold_Gray_889652174044.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Gucci GG0395O</h4>
+                        <p class="product-brand">Gucci</p>
+                        <div class="product-price">
+                            <p class="price">$435.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gucci Product 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images-na.ssl-images-amazon.com/images/I/61tAHwTgNtL._AC_UL600_SR600,600_.jpg" alt="Gucci GG0394O">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="224">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="224" data-name="Gucci GG0394O" data-brand="Gucci" data-price="395.00" data-image="https://images-na.ssl-images-amazon.com/images/I/61tAHwTgNtL._AC_UL600_SR600,600_.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="224" 
+                                        data-name="Gucci GG0394O" 
+                                        data-brand="Gucci" 
+                                        data-price="395.00" 
+                                        data-image="https://images-na.ssl-images-amazon.com/images/I/61tAHwTgNtL._AC_UL600_SR600,600_.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Gucci GG0394O</h4>
+                        <p class="product-brand">Gucci</p>
+                        <div class="product-price">
+                            <p class="price">$395.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gucci Product 7 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://www.eyespecs.com/gallery/554277924/1/lg/gucci-mens-eyeglasses-gg0392o-gg-0392-o-full-rim-optical-frame-1-lg.jpg" alt="Gucci GG0393O">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="225">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="225" data-name="Gucci GG0393O" data-brand="Gucci" data-price="425.00" data-image="https://www.eyespecs.com/gallery/554277924/1/lg/gucci-mens-eyeglasses-gg0392o-gg-0392-o-full-rim-optical-frame-1-lg.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="225" 
+                                        data-name="Gucci GG0393O" 
+                                        data-brand="Gucci" 
+                                        data-price="425.00" 
+                                        data-image="https://www.eyespecs.com/gallery/554277924/1/lg/gucci-mens-eyeglasses-gg0392o-gg-0392-o-full-rim-optical-frame-1-lg.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Gucci GG0393O</h4>
+                        <p class="product-brand">Gucci</p>
+                        <div class="product-price">
+                            <p class="price">$425.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-half-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gucci Product 8 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://cdn1.visiofactory.com/87974-large/gucci-gg0392o-002-51-19-gold-medium.jpg" alt="Gucci GG0392O">
+                        <div class="product-overlay">
+                            <div class="product-actions">
+                                <button class="btn btn-secondary quick-view-btn" data-product-id="226">Quick View</button>
+                                <button class="btn btn-primary add-to-cart" data-id="226" data-name="Gucci GG0392O" data-brand="Gucci" data-price="445.00" data-image="https://cdn1.visiofactory.com/87974-large/gucci-gg0392o-002-51-19-gold-medium.jpg">Add to Cart</button>
+                                <button class="btn btn-outline compare-btn" 
+                                        data-id="226" 
+                                        data-name="Gucci GG0392O" 
+                                        data-brand="Gucci" 
+                                        data-price="445.00" 
+                                        data-image="https://cdn1.visiofactory.com/87974-large/gucci-gg0392o-002-51-19-gold-medium.jpg">
+                                    <i class="ri-scales-3-line"></i> Compare
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-title">Gucci GG0392O</h4>
+                        <p class="product-brand">Gucci</p>
+                        <div class="product-price">
+                            <p class="price">$445.00</p>
+                            <div class="rating">
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-fill"></i>
+                                <i class="ri-star-line"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3 class="cart-title">Your Cart</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="ri-close-line"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+            <div class="empty-cart">
+                <i class="ri-shopping-cart-line"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4 class="footer-brand">Eyeonic</h4>
+                    <p class="footer-text">Your trusted partner for premium eyewear solutions. Discover the perfect blend of style, comfort, and clarity.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/" class="social-link" target="_blank" >
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="https://x.com/i/flow/login?lang=en" class="social-link" target="_blank" >
+                            <i class="ri-twitter-fill"></i>
+                        </a>
+                        <a href="https://www.instagram.com/accounts/login/?hl=en" class="social-link" target="_blank" >
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="index.html">Home</a></li>
+                        <li class="footer-link"><a href="frames.html">Frames</a></li>
+                        <li class="footer-link"><a href="lenses.html">Lenses</a></li>
+                        <li class="footer-link"><a href="brands.html">Brands</a></li>
+                        <li class="footer-link"><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Customer Service</h5>
+                    <ul class="footer-links">
+                        <li class="footer-link"><a href="services.html#size-guide">Size Guide</a></li>
+                        <li class="footer-link"><a href="services.html#returns-policy">Returns Policy</a></li>
+                        <li class="footer-link"><a href="services.html#shipping-info">Shipping Info</a></li>
+                        <li class="footer-link"><a href="services.html#faq">FAQ</a></li>
+                        <li class="footer-link"><a href="track-order.html">Track Order</a></li>
+                        <li class="footer-link"><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-contact">
+                        <p>Shop # 25,<br>Hydari Market North Nazimabad,<br>Karachi, Pakistan</p>
+                        <p>Phone: +92 304-2847550</p>
+                        <a href="mailto:info@eyeonic.com">info@eyeonic.com</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider">
+                <p>&copy; 2025 Eyeonic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Functionality
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+        });
+        
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        mobileMenuBackdrop.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+        });
+        
+        // User Authentication State Management
+        function updateUserInterface() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userDropdown = document.getElementById('userDropdown');
+            const mobileAuthSection = document.getElementById('mobileAuthSection');
+            
+            // Desktop dropdown
+            if (currentUser) {
+                // User is logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">${currentUser.firstName}</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="ri-user-line"></i>
+                            <span>My Profile</span>
+                        </a>
+                        <a href="profile.html#orders" class="dropdown-item">
+                            <i class="ri-shopping-bag-line"></i>
+                            <span>My Orders</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item" id="logoutBtn">
+                            <i class="ri-logout-box-r-line"></i>
+                            <span>Logout</span>
+                        </a>
+                    </div>
+                `;
+                
+                // Add logout functionality
+                document.getElementById('logoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in
+                userDropdown.innerHTML = `
+                    <button class="user-dropdown-btn">
+                        <div class="user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <span class="user-name">Account</span>
+                    </button>
+                    <div class="user-dropdown-content">
+                        <a href="login.html" class="dropdown-item">
+                            <i class="ri-login-box-line"></i>
+                            <span>Login</span>
+                        </a>
+                        <a href="signup.html" class="dropdown-item">
+                            <i class="ri-user-add-line"></i>
+                            <span>Sign Up</span>
+                        </a>
+                    </div>
+                `;
+            }
+            
+            // Mobile auth section
+            if (currentUser) {
+                // User is logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-user-info">
+                        <div class="mobile-user-icon">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <div>
+                            <div class="mobile-user-name">${currentUser.firstName} ${currentUser.lastName}</div>
+                            <div class="mobile-user-email">${currentUser.email}</div>
+                        </div>
+                    </div>
+                    <div class="mobile-auth-buttons">
+                        <a href="profile.html" class="btn btn-outline">My Profile</a>
+                        <a href="orders.html" class="btn btn-outline">My Orders</a>
+                        <button class="btn btn-primary" id="mobileLogoutBtn">Logout</button>
+                    </div>
+                `;
+                
+                // Add logout functionality for mobile
+                document.getElementById('mobileLogoutBtn').addEventListener('click', logout);
+            } else {
+                // User is not logged in (mobile)
+                mobileAuthSection.innerHTML = `
+                    <div class="mobile-auth-buttons">
+                        <a href="login.html" class="btn btn-outline">Login</a>
+                        <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('currentUser');
+            updateUserInterface();
+            // Close mobile menu if open
+            mobileMenu.classList.remove('open');
+        }
+        
+        // Initialize user interface
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserInterface();
+        });
+        
+        // Cart Functionality
+        const cartButton = document.getElementById('cartButton');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const cartCount = document.querySelector('.cart-count');
+        
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        
+        cartButton.addEventListener('click', () => {
+            cartSidebar.classList.add('open');
+        });
+        
+        closeCart.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+        });
+        
+        // Update cart display
+        function updateCartDisplay() {
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="ri-shopping-cart-line"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+                cartTotal.textContent = '$0.00';
+                cartCount.textContent = '0';
+            } else {
+                let total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price * item.quantity;
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <h4 class="cart-item-title">${item.name}</h4>
+                            <p class="cart-item-brand">${item.brand}</p>
+                            <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+                            <div class="cart-item-actions">
+                                <button class="quantity-btn decrease" data-index="${index}">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="quantity-btn increase" data-index="${index}">+</button>
+                                <button class="remove-item" data-index="${index}">
+                                    <i class="ri-delete-bin-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+                
+                cartTotal.textContent = `$${total.toFixed(2)}`;
+                cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+                
+                // Add event listeners to quantity buttons
+                document.querySelectorAll('.decrease').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = e.target.dataset.index;
+                        if (cart[index].quantity > 1) {
+                            cart[index].quantity--;
+                        } else {
+                            cart.splice(index, 1);
+                        }
+                        saveCart();
+                        updateCartDisplay();
+                    });
+                });
+                
+                document.querySelectorAll('.increase').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = e.target.dataset.index;
+                        cart[index].quantity++;
+                        saveCart();
+                        updateCartDisplay();
+                    });
+                });
+                
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = e.target.closest('.remove-item').dataset.index;
+                        cart.splice(index, 1);
+                        saveCart();
+                        updateCartDisplay();
+                    });
+                });
+            }
+        }
+        
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+        
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const product = {
+                    id: e.target.dataset.id,
+                    name: e.target.dataset.name,
+                    brand: e.target.dataset.brand,
+                    price: parseFloat(e.target.dataset.price),
+                    image: e.target.dataset.image,
+                    quantity: 1
+                };
+                
+                // Check if product already in cart
+                const existingItem = cart.find(item => item.id === product.id);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push(product);
+                }
+                
+                saveCart();
+                updateCartDisplay();
+                
+                // Show confirmation
+                const originalText = e.target.textContent;
+                e.target.textContent = 'Added!';
+                e.target.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    e.target.textContent = originalText;
+                    e.target.style.background = '';
+                }, 1500);
+            });
+        });
+        
+        // Checkout button functionality
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            // Check if user is logged in
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (currentUser) {
+                // User is logged in, redirect to checkout
+                window.location.href = 'checkout.html';
+            } else {
+                // User is not logged in, redirect to login with return URL
+                localStorage.setItem('returnUrl', 'checkout.html');
+                window.location.href = 'login.html';
+            }
+        });
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Initialize cart display
+        updateCartDisplay();
+
+        // Quick View functionality
+        document.querySelectorAll('.quick-view-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const productId = e.target.dataset.productId;
+                // You would typically load product data here
+                // For now, redirect to product details page
+                window.location.href = `product-details.html?id=${productId}`;
+            });
+        });
+
+        // Compare Button Functionality
+        function initializeCompareButtons() {
+            document.querySelectorAll('.compare-btn').forEach(button => {
+                // Check if product is already in comparison
+                const productId = button.dataset.id;
+                const comparedProducts = JSON.parse(localStorage.getItem('comparedProducts')) || [];
+                
+                if (comparedProducts.includes(productId)) {
+                    button.classList.add('added');
+                    button.innerHTML = '<i class="ri-check-line"></i> Added';
+                } else if (comparedProducts.length >= 4) {
+                    button.classList.add('disabled');
+                    button.innerHTML = '<i class="ri-scales-3-line"></i> Max Reached';
+                }
+                
+                // Add click event
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const productId = this.dataset.id;
+                    const productName = this.dataset.name;
+                    let comparedProducts = JSON.parse(localStorage.getItem('comparedProducts')) || [];
+                    
+                    // Check if product is already in comparison
+                    if (comparedProducts.includes(productId)) {
+                        // Remove from comparison
+                        comparedProducts = comparedProducts.filter(id => id !== productId);
+                        this.classList.remove('added');
+                        this.innerHTML = '<i class="ri-scales-3-line"></i> Compare';
+                        showNotification(`${productName} removed from comparison`);
+                    } else {
+                        // Check if max reached
+                        if (comparedProducts.length >= 4) {
+                            showNotification('Maximum of 4 products can be compared. Remove one to add another.');
+                            return;
+                        }
+                        
+                        // Add to comparison
+                        comparedProducts.push(productId);
+                        this.classList.add('added');
+                        this.innerHTML = '<i class="ri-check-line"></i> Added';
+                        showNotification(`${productName} added to comparison`);
+                    }
+                    
+                    // Update other compare buttons if max reached
+                    if (comparedProducts.length >= 4) {
+                        document.querySelectorAll('.compare-btn:not(.added)').forEach(btn => {
+                            btn.classList.add('disabled');
+                            btn.innerHTML = '<i class="ri-scales-3-line"></i> Max Reached';
+                        });
+                    } else {
+                        document.querySelectorAll('.compare-btn.disabled').forEach(btn => {
+                            btn.classList.remove('disabled');
+                            btn.innerHTML = '<i class="ri-scales-3-line"></i> Compare';
+                        });
+                    }
+                    
+                    // Save to localStorage
+                    localStorage.setItem('comparedProducts', JSON.stringify(comparedProducts));
+                });
+            });
+        }
+
+        // Show notification function
+        function showNotification(message) {
+            // Create notification element if it doesn't exist
+            let notification = document.getElementById('compareNotification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'compareNotification';
+                notification.className = 'compare-notification';
+                notification.innerHTML = `
+                    <i class="ri-scales-3-line"></i>
+                    <div class="notification-content">
+                        <div class="notification-title">Product Comparison</div>
+                        <div class="notification-message">${message}</div>
+                    </div>
+                    <a href="compare.html" class="view-comparison">View Comparison</a>
+                `;
+                document.body.appendChild(notification);
+            } else {
+                notification.querySelector('.notification-message').textContent = message;
+            }
+            
+            // Show notification
+            notification.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize compare buttons when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializeCompareButtons);
+    </script>
+</body>
+</html>
